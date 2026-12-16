@@ -3,8 +3,14 @@ server {
     root /usr/share/nginx/html;
 
     # Same-origin /api calls are proxied to the gateway, like Vite does in dev.
+    # Re-resolve the gateway's address every few seconds. Without this nginx
+    # resolves it once at startup and keeps sending traffic to the old IP after
+    # the gateway is redeployed, so requests hang until the frontend restarts.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=on;
+    set $api_gateway ${API_GATEWAY_URL};
+
     location /api/ {
-        proxy_pass ${API_GATEWAY_URL};
+        proxy_pass $api_gateway;
         proxy_http_version 1.1;
         proxy_set_header Host $proxy_host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
