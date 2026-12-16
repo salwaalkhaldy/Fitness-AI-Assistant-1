@@ -10,3 +10,5 @@ FROM nginx:1.27-alpine
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 ENV PORT=8080
+# Makes the entrypoint export NGINX_LOCAL_RESOLVERS (from /etc/resolv.conf) for the template.
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
