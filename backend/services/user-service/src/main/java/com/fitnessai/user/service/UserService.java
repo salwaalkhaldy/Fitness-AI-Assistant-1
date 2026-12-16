@@ -51,16 +51,16 @@ public class UserService {
 
     @Transactional
     public AuthResponse register(RegisterRequest req) {
-        if (users.existsByUsernameOrEmail(req.username(), req.email())) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Username or email already in use.");
+        if (users.existsByUsername(req.username())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Username already in use.");
         }
         User user;
         try {
             user = users.saveAndFlush(new User(req.username(), req.email(), req.name(),
                     passwordEncoder.encode(req.password())));
         } catch (DataIntegrityViolationException e) {
-            // Lost a race with a concurrent registration for the same name/email.
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Username or email already in use.");
+            // Lost a race with a concurrent registration for the same username.
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Username already in use.");
         }
         return authResponse(user);
     }

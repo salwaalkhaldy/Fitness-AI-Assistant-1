@@ -54,6 +54,9 @@ class AuthFlowIntegrationTest {
                         .content(json("alice", "other@example.com")))
                 .andExpect(status().isBadRequest());
 
+        // a different username may reuse an existing email
+        register("alice2", "alice@example.com");
+
         // validation: too-short password
         mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"bob\",\"password\":\"short\",\"email\":\"b@example.com\"}"))
