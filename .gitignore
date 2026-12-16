@@ -35,3 +35,7 @@ data/logs.csv
 # Test files (optional - remove if you want to commit them)
 # gemini_test.py
 
+
+# Node
+node_modules/
+dist/
