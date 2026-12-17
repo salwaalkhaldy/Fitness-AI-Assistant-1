@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>GymAI study guide</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor:'#eef7f2', primaryBorderColor:'#0e8f62', primaryTextColor:'#1d2330', lineColor:'#5b6475', fontFamily:'Segoe UI, Arial', fontSize:'14px' }, flowchart:{ htmlLabels:true, curve:'basis' }, sequence:{ mirrorActors:false, wrap:true, width:105, actorMargin:14, messageFontSize:15, actorFontSize:15, noteFontSize:14, messageMargin:30 } });</script>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div style="font-size:54pt">🏋️</div>
+  <h1>GymAI: Fitness AI Assistant</h1>
+  <div class="sub">The complete study guide for the capstone project<br>From zero knowledge to a confident oral exam</div>
+  <div class="badge">Oral exam: 31 January 2027</div>
+  <div class="meta">Everything explained simply · Diagrams and flowcharts · Deployment from scratch<br>46-day study roadmap (17 Dec 2026 → 31 Jan 2027) · Likely exam questions with answers</div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="toc">
+<h1 style="color:#0e8f62">Table of contents</h1>
+<ol>
+<li><span class="n">1</span>How to use this guide</li>
+<li><span class="n">2</span>The big picture: what GymAI is</li>
+<li><span class="n">3</span>Web basics you must know first</li>
+<li><span class="n">4</span>The frontend (what the user sees)</li>
+<li><span class="n">5</span>The backend: Java and Spring Boot</li>
+<li><span class="n">6</span>Microservices and the API gateway</li>
+<li><span class="n">7</span>Security: accounts, passwords and tokens</li>
+<li><span class="n">8</span>Where the data lives (5 databases)</li>
+<li><span class="n">9</span>The AI part: Gemini, RAG, GraphRAG, memory, tools</li>
+<li><span class="n">10</span>Every feature, page by page</li>
+<li><span class="n">11</span>The 5 main flows, step by step</li>
+<li><span class="n">12</span>Docker: running the whole project on one computer</li>
+<li><span class="n">13</span>Git and GitHub</li>
+<li><span class="n">14</span>Deployment to Railway from scratch</li>
+<li><span class="n">15</span>Oral exam preparation: questions and model answers</li>
+<li><span class="n">16</span>The 46-day study plan (day by day)</li>
+<li><span class="n">17</span>Glossary (all the hard words)</li>
+</ol>
+<div class="box tip"><b class="lbl">💡 Promise of this guide</b>You do not need any previous programming skill. Every word is explained the first time it appears. If you study one small piece each day using the plan in Chapter 16, you will understand the whole project and be able to explain it calmly in your oral exam.</div>
+</div>
+
+<!-- ============ 1 ============ -->
+<h1 class="chapter">1. How to use this guide</h1>
+<p>This guide is your study material. Read it in order: each chapter builds on the one before. Every chapter has the same kinds of boxes:</p>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>A short, everyday explanation. If you remember only one thing, remember this box.</div>
+<div class="box tip"><b class="lbl">💡 Tip</b>Extra help or a way to remember.</div>
+<div class="box warn"><b class="lbl">⚠️ Careful</b>A common mistake or something examiners like to ask about.</div>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>A ready sentence you can say to the examiners.</div>
+<h2>Your study method (every day, about 2 hours)</h2>
+<ol>
+<li><b>Read</b> today's pages from the plan (Chapter 16), slowly, with a pen.</li>
+<li><b>Draw</b> the diagram of the day from memory on paper. Drawing = understanding.</li>
+<li><b>Explain out loud</b> what you learned in 2 minutes, as if teaching a friend. Record yourself on the phone.</li>
+<li><b>Look</b> at the real thing: open the app, click the feature, or open the file in the project.</li>
+<li><b>Answer</b> the oral questions of that topic from Chapter 15 without looking.</li>
+</ol>
+<div class="box tip"><b class="lbl">💡 Golden rule</b>Examiners do not expect you to remember every line of code. They expect you to explain <b>what each part does, why it exists, and how the parts talk to each other</b>. This guide focuses exactly on that.</div>
+
+<!-- ============ 2 ============ -->
+<h1 class="chapter">2. The big picture: what GymAI is</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>GymAI is a website where a person chats with an <b>AI fitness coach</b>. The coach knows the person (age, weight, goal, injuries, workouts, meals), answers questions using trusted documents, makes workout and meal plans as PDF files, and tracks progress with charts and badges.</div>
+<h2>The problem it solves</h2>
+<p>Personal trainers are expensive and not available 24/7. Generic AI chatbots do not know <i>you</i> and sometimes invent facts. GymAI gives a coach that is <b>personal</b> (knows your data), <b>trustworthy</b> (answers from documents and shows citations like [1], [2]) and <b>practical</b> (logs your progress and builds plans).</p>
+<h2>What a user can do</h2>
+<div class="two">
+<div class="card"><h4>💬 Chat with the coach</h4>Ask anything about training and food. The coach remembers you across all chats.</div>
+<div class="card"><h4>📈 Track progress</h4>Log weight and lifts. See charts, personal records (PRs) and estimated 1-rep max.</div>
+<div class="card"><h4>🍽️ Log meals</h4>Type a meal, or take a photo and the AI estimates calories and protein.</div>
+<div class="card"><h4>📄 Plans</h4>Upload PDF documents, and download plans the coach generates.</div>
+<div class="card"><h4>🏆 Achievements</h4>Streaks and badges to stay motivated.</div>
+<div class="card"><h4>📊 Weekly AI report</h4>A summary of your week, also as a PDF.</div>
+<div class="card"><h4>⚙️ Settings</h4>English/Arabic, units, coach style, themes, light/dark mode.</div>
+<div class="card"><h4>🛡️ Admin portal</h4>Admins manage users, edit the coach prompt, add knowledge and build badges.</div>
+</div>
+<h2>The project in one picture</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  U([👩 User in browser]) --> F[Frontend<br/>React website]
+  F -->|requests /api| G[API Gateway<br/>the front door]
+  G --> S[7 small backend services<br/>Java Spring Boot]
+  S --> D[(Databases<br/>Postgres, Redis, Qdrant,<br/>Neo4j, MinIO)]
+  S --> AI{{Google Gemini AI}}
+</div><div class="cap">Figure 2.1: The three layers: frontend, backend, data + AI</div></div>
+<div class="box tip"><b class="lbl">💡 The restaurant analogy (use it in the oral!)</b>
+<ul>
+<li><b>Frontend</b> = the dining room and the menu: what the customer sees.</li>
+<li><b>API Gateway</b> = the host at the door: checks your reservation (login token) and sends you to the right table.</li>
+<li><b>Microservices</b> = the kitchen stations: grill, salad, desserts. Each does one job.</li>
+<li><b>Databases</b> = the fridges and storage rooms.</li>
+<li><b>Gemini AI</b> = a very smart chef you call for special dishes.</li>
+</ul></div>
+<h2>The technologies (tech stack)</h2>
+<table>
+<tr><th>Layer</th><th>Technology</th><th>Simple meaning</th></tr>
+<tr><td>Frontend</td><td>React 18 + Vite</td><td>A JavaScript library for building web pages from reusable pieces. Vite runs and builds it fast.</td></tr>
+<tr><td>Backend</td><td>Java 21, Spring Boot 4</td><td>Java is the programming language; Spring Boot is a toolkit that makes building web servers easy.</td></tr>
+<tr><td>Gateway</td><td>Spring Cloud Gateway</td><td>The single entry door that forwards requests.</td></tr>
+<tr><td>Security</td><td>Spring Security, JWT (RS256)</td><td>Login tokens signed with a secret key.</td></tr>
+<tr><td>AI</td><td>Spring AI + Google Gemini</td><td>The language model that writes the coach's answers, reads photos, and makes embeddings.</td></tr>
+<tr><td>Data</td><td>PostgreSQL, Redis, Qdrant, Neo4j, MinIO</td><td>Five different storage systems, each good at one thing (Chapter 8).</td></tr>
+<tr><td>Infrastructure</td><td>Docker, Docker Compose, Railway</td><td>Packaging and running everything, locally and online.</td></tr>
+</table>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"GymAI is a personalised AI fitness coach. It is built as a React frontend and seven Spring Boot microservices behind an API gateway. The coach uses Google Gemini with retrieval-augmented generation, so it answers from real documents with citations, and it remembers each user across conversations."</div>
+
+<!-- ============ 3 ============ -->
+<h1 class="chapter">3. Web basics you must know first</h1>
+<h2>3.1 Client and server</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>The <b>client</b> asks, the <b>server</b> answers. Your browser is a client. A program waiting on another computer for questions is a server.</div>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as Browser (client)
+  participant S as Server
+  B->>S: Request: "give me my profile"
+  S-->>B: Response: {"age":21, "goal":"fat_loss"}
+</div><div class="cap">Figure 3.1: One request, one response</div></div>
+<h2>3.2 HTTP, URL and methods</h2>
+<p><b>HTTP</b> is the language browsers and servers speak. A <b>URL</b> is an address, e.g. <code>https://site.app/api/v1/profile/me</code>. Every request has a <b>method</b> (a verb):</p>
+<table>
+<tr><th>Method</th><th>Meaning</th><th>Example in GymAI</th></tr>
+<tr><td>GET</td><td>Read something</td><td><code>GET /api/v1/profile/me</code>: read my profile</td></tr>
+<tr><td>POST</td><td>Create something / send</td><td><code>POST /api/v1/chat/send</code>: send a chat message</td></tr>
+<tr><td>PUT / PATCH</td><td>Update</td><td><code>PUT /api/v1/profile/me</code>: change my profile</td></tr>
+<tr><td>DELETE</td><td>Remove</td><td><code>DELETE /api/v1/files/{id}</code>: delete a file</td></tr>
+</table>
+<p>The server answers with a <b>status code</b>: <code>200</code> OK, <code>201</code> created, <code>400</code> bad request (your mistake), <code>401</code> not logged in, <code>403</code> not allowed, <code>404</code> not found, <code>429</code> too many requests, <code>500</code> server error.</p>
+<h2>3.3 JSON</h2>
+<p><b>JSON</b> is the text format used to send data. It looks like this:</p>
+<pre>{ "username": "salwaOmer", "goal": "fat_loss", "weightKg": 67.5 }</pre>
+<h2>3.4 API and REST</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>An <b>API</b> is a menu of requests a server accepts. <b>REST</b> is a style for that menu: use URLs for things (<code>/profile</code>, <code>/files</code>) and HTTP methods for actions. GymAI's APIs all start with <code>/api/v1/</code> ("version 1").</div>
+<h2>3.5 Ports and localhost</h2>
+<p>A computer can run many servers. Each listens on a <b>port</b> (a door number). <code>localhost</code> means "this same computer". In GymAI: frontend <code>5173</code>, gateway <code>8080</code>, services <code>8081–8086</code>.</p>
+<h2>3.6 Frontend vs backend</h2>
+<table><tr><th>Frontend</th><th>Backend</th></tr>
+<tr><td>Runs in the browser. Buttons, pages, colours. Written in JavaScript (React).</td><td>Runs on a server. Rules, security, data, AI. Written in Java (Spring Boot).</td></tr></table>
+<div class="box warn"><b class="lbl">⚠️ Careful</b>Never trust the frontend for security: anyone can change what runs in their browser. That is why every check (login, roles, limits) is done in the backend.</div>
+
+<!-- ============ 4 ============ -->
+<h1 class="chapter">4. The frontend (what the user sees)</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>The frontend is the website. It is built with <b>React</b>, which builds pages from small reusable pieces called <b>components</b> (like LEGO bricks). <b>Vite</b> is the tool that runs it during development and packs it for production.</div>
+<h2>4.1 Folder <code>frontend/src</code></h2>
+<table>
+<tr><th>File</th><th>Job</th></tr>
+<tr><td><code>main.jsx</code></td><td>Starting point: puts the app on the page.</td></tr>
+<tr><td><code>App.jsx</code></td><td>The main component: decides which page to show (login, dashboard, chat...).</td></tr>
+<tr><td><code>api.js</code></td><td>All calls to the backend. Stores the login token and sends it with each request.</td></tr>
+<tr><td><code>i18n.jsx</code></td><td>Translations: English and Arabic, and right-to-left (RTL) layout for Arabic.</td></tr>
+<tr><td><code>prefs.jsx</code></td><td>User preferences: units, theme, text size.</td></tr>
+<tr><td><code>index.css</code></td><td>The design system: colours, fonts, the 3 themes (Gym floor, Iron, Bloom).</td></tr>
+<tr><td><code>components/</code></td><td>One file per screen: <code>Login</code>, <code>Register</code>, <code>Dashboard</code>, <code>ChatArea</code>, <code>Progress</code>, <code>Nutrition</code>, <code>MyPlans</code>, <code>Achievements</code>, <code>Profile</code>, <code>Settings</code>, <code>AdminPanel</code>, <code>Charts</code>...</td></tr>
+</table>
+<h2>4.2 How a page gets its data</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  A[User opens Progress page] --> B[Progress.jsx component]
+  B --> C[api.js: GET /api/v1/profile/progress/me<br/>+ token]
+  C --> D[Gateway → profile-service]
+  D --> E[JSON with weights and lifts]
+  E --> F[React draws the charts]
+</div><div class="cap">Figure 4.1: From click to chart</div></div>
+<h2>4.3 Key ideas</h2>
+<ul>
+<li><b>Component</b>: a function that returns a piece of page. Example: <code>WeeklyReportCard</code>.</li>
+<li><b>State</b>: data a component remembers (e.g. the chat messages typed so far). When state changes, React redraws.</li>
+<li><b>Proxy</b>: in development, Vite forwards every <code>/api</code> call to the gateway at port 8080. In production (Railway), <b>nginx</b> does the same job.</li>
+<li><b>Bilingual + RTL</b>: switching to Arabic flips the layout from right to left.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"The frontend is a React single-page application built with Vite. Each screen is a component, and all backend calls go through one file, api.js, which attaches the JWT token. It supports English and Arabic with right-to-left layout."</div>
+
+<!-- ============ 5 ============ -->
+<h1 class="chapter">5. The backend: Java and Spring Boot</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b><b>Java</b> is a programming language. <b>Spring Boot</b> is a ready-made toolkit that lets you build a web server in Java quickly: you write small classes, and Spring connects them for you.</div>
+<h2>5.1 The layers inside every service</h2>
+<p>Every GymAI service is organised the same way, like floors in a building:</p>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  R[HTTP request] --> C[Controller<br/>receives the request, checks input]
+  C --> S[Service<br/>the business rules / logic]
+  S --> Rp[Repository<br/>talks to the database]
+  Rp --> DB[(Database table)]
+  S --> X[Clients<br/>calls other services]
+</div><div class="cap">Figure 5.1: Controller → Service → Repository</div></div>
+<table>
+<tr><th>Layer</th><th>Example file (user-service)</th><th>What it does</th></tr>
+<tr><td>Controller</td><td><code>AuthController.java</code></td><td>Defines URLs like <code>POST /api/v1/auth/register</code>.</td></tr>
+<tr><td>DTO</td><td><code>AuthDtos.java</code></td><td>"Data Transfer Object": the shape of the JSON in and out, with validation (e.g. password at least 8 characters).</td></tr>
+<tr><td>Service</td><td><code>UserService.java</code></td><td>The rules: "username must be unique", "hash the password", "create a token".</td></tr>
+<tr><td>Repository</td><td><code>UserRepository.java</code></td><td>Reads/writes the database without writing SQL by hand.</td></tr>
+<tr><td>Entity / Model</td><td><code>User.java</code></td><td>A Java class that maps to a database table (<code>users</code>).</td></tr>
+<tr><td>Config</td><td><code>application.yml</code>, <code>SecurityConfig.java</code></td><td>Settings: port, database address, security rules.</td></tr>
+<tr><td>Exception handler</td><td><code>GlobalExceptionHandler.java</code></td><td>Turns errors into friendly JSON like <code>{"status":"error","message":"Username already in use."}</code>.</td></tr>
+</table>
+<h2>5.2 Other important words</h2>
+<ul>
+<li><b>Maven / pom.xml</b>: the shopping list of libraries a service needs, and the tool that builds the <code>.jar</code> file.</li>
+<li><b>JAR</b>: one packaged file that contains the whole service, run with <code>java -jar app.jar</code>.</li>
+<li><b>JPA / Hibernate</b>: the library that turns Java classes into database tables automatically.</li>
+<li><b>Environment variables</b>: settings given from outside, like <code>DB_HOST</code> or <code>GEMINI_API_KEY</code>, so the same code runs locally and on Railway.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"Each service follows a layered architecture: controllers handle HTTP and validation, services contain the business logic, and repositories use Spring Data JPA to access PostgreSQL. Configuration comes from environment variables, so the same image runs locally and in the cloud."</div>
+
+<!-- ============ 6 ============ -->
+<h1 class="chapter">6. Microservices and the API gateway</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>Instead of one huge program (a <b>monolith</b>), GymAI is split into <b>7 small programs (microservices)</b>. Each one has one job and its own data. They talk to each other over HTTP. One special service, the <b>API gateway</b>, is the only door from outside.</div>
+<h2>6.1 Why microservices?</h2>
+<table><tr><th>Advantage</th><th>Disadvantage (be honest in the oral)</th></tr>
+<tr><td>Each part can be changed, deployed and scaled alone.</td><td>More moving parts: harder to run and debug.</td></tr>
+<tr><td>A crash in one service does not kill the whole app (chat still works if charts fail).</td><td>Network calls between services are slower than calls inside one program.</td></tr>
+<tr><td>Clear ownership: each service owns its data.</td><td>Data is spread out; you need events to keep it consistent.</td></tr></table>
+<h2>6.2 The architecture</h2>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  FE[React frontend] -->|/api/v1/**  + JWT| GW[api-gateway :8080<br/>routing · JWT check · revocation · rate limits]
+  GW --> US[user-service :8081]
+  GW --> PS[profile-service :8082]
+  GW --> CS[chat-service :8083]
+  GW --> FS[file-service :8085]
+  GW --> CH[charts-service :8086]
+  CS --> KS[knowledge-service :8084<br/>internal only]
+  CS --> PS
+  CS --> FS
+  FS --> KS
+  US --> P1[(Postgres user_db)]
+  PS --> P2[(Postgres profile_db)]
+  CS --> P3[(Postgres chat_db)]
+  FS --> P4[(Postgres file_db)]
+  FS --> M[(MinIO files)]
+  KS --> Q[(Qdrant vectors)]
+  KS --> N[(Neo4j graph)]
+  CS --> AI{{Gemini}}
+</div><div class="cap">Figure 6.1: The 7 services, who calls whom, and who owns which data (charts-service also reads stats from user, profile, chat and file services; knowledge-service also uses Gemini for embeddings)</div></div>
+<h2>6.3 The 7 services</h2>
+<table>
+<tr><th>Service</th><th>Port</th><th>Job in simple words</th><th>Data</th></tr>
+<tr><td><b>api-gateway</b></td><td>8080</td><td>Front door. Sends each request to the right service, rejects bad/expired/logged-out tokens, limits how many requests a user can send (10 per second; stricter for chat because each message costs an AI call).</td><td>Redis</td></tr>
+<tr><td><b>user-service</b></td><td>8081</td><td>Accounts: register, login, logout, "who am I". Creates the login tokens. Admins manage users here.</td><td>Postgres <code>user_db</code></td></tr>
+<tr><td><b>profile-service</b></td><td>8082</td><td>Fitness profile, preferences, health notes, weight and lift log, meals, achievements, badges, history.</td><td>Postgres <code>profile_db</code></td></tr>
+<tr><td><b>chat-service</b></td><td>8083</td><td>The coach. Runs each conversation with Gemini, memory, citations, web search, meal photos, weekly reports, and the admin-editable coach prompt.</td><td>Postgres <code>chat_db</code>, Redis</td></tr>
+<tr><td><b>knowledge-service</b></td><td>8084</td><td>The library. Stores document pieces as vectors (Qdrant), facts as a graph (Neo4j), and users' long-term memories. Finds the right context for a question. Internal only.</td><td>Qdrant, Neo4j</td></tr>
+<tr><td><b>file-service</b></td><td>8085</td><td>Uploads (read PDF, cut into chunks, send to knowledge-service) and generated PDFs (workout plans). Stores files in MinIO.</td><td>Postgres <code>file_db</code>, MinIO</td></tr>
+<tr><td><b>charts-service</b></td><td>8086</td><td>Dashboards. Has no database: it asks the other services for stats, combines them and caches them in Redis.</td><td>Redis (cache)</td></tr>
+</table>
+<div class="box warn"><b class="lbl">⚠️ Key rule: database per service</b>No service reads another service's database. If chat-service needs the profile, it <b>asks</b> profile-service over HTTP. This keeps services independent.</div>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"We use a microservice architecture with database-per-service. Only the API gateway is exposed; it routes requests, validates JWTs, checks revoked tokens in Redis and applies per-user rate limits. Services communicate synchronously over REST and asynchronously through Redis events."</div>
+
+<!-- ============ 7 ============ -->
+<h1 class="chapter">7. Security: accounts, passwords and tokens</h1>
+<h2>7.1 Passwords are never stored</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>The database never keeps your real password. It keeps a <b>hash</b>: a scrambled version made by a one-way function (BCrypt). At login, the typed password is hashed again and the two hashes are compared.</div>
+<h2>7.2 JWT: the login ticket</h2>
+<p>After login, user-service gives the browser a <b>JWT</b> (JSON Web Token): a ticket containing the user id, role (user/admin) and expiry time. It is <b>signed</b> with a private key using <b>RS256</b>, so nobody can fake or change it.</p>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as Browser
+  participant G as API Gateway
+  participant U as user-service
+  participant P as profile-service
+  B->>G: POST /auth/login {username, password}
+  G->>U: forward
+  U->>U: check BCrypt hash, sign JWT with private key
+  U-->>B: { access_token: "eyJ..." }
+  B->>G: GET /profile/me  (Authorization: Bearer eyJ...)
+  G->>G: verify signature (public key from JWKS)<br/>check Redis: token revoked? rate limit ok?
+  G->>P: forward
+  P->>P: verify token again + read userId
+  P-->>B: profile JSON
+</div><div class="cap">Figure 7.1: Login and an authenticated request</div></div>
+<h2>7.3 Words to know</h2>
+<ul>
+<li><b>Private / public key (RS256)</b>: user-service signs with the <i>private</i> key (secret). Everyone else checks with the <i>public</i> key, published at <code>/.well-known/jwks.json</code> (<b>JWKS</b>). So other services can verify tokens without knowing the secret.</li>
+<li><b>Revocation</b>: on logout the token is added to a "blocked" list in Redis, so it stops working immediately.</li>
+<li><b>Roles</b>: <code>USER</code> or <code>ADMIN</code>. Admin URLs require <code>ADMIN</code>.</li>
+<li><b>Rate limiting</b>: maximum requests per second per user (stored in Redis), to stop abuse and protect the AI budget.</li>
+<li><b>Defence in depth</b>: the gateway checks the token, and each service checks again. Nothing relies on one check only.</li>
+<li><b>CORS</b>: a browser rule about which websites may call an API. On Railway the frontend calls <code>/api</code> on its own domain (through nginx), so CORS is not needed.</li>
+<li><b>Seed admin</b>: an admin account created automatically the first time user-service starts.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"Passwords are hashed with BCrypt. On login, user-service issues an RS256-signed JWT and publishes its public key as a JWKS endpoint, so every service verifies tokens independently. Logout revokes the token in Redis, and the gateway enforces rate limits per user."</div>
+
+<!-- ============ 8 ============ -->
+<h1 class="chapter">8. Where the data lives (5 databases)</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>Different data needs different storage, just like a kitchen has a fridge, a freezer and a spice rack. GymAI uses five.</div>
+<table>
+<tr><th>Storage</th><th>Type</th><th>Good at</th><th>Used in GymAI for</th></tr>
+<tr><td><b>PostgreSQL</b></td><td>Relational (tables, SQL)</td><td>Structured data with rules</td><td>Users, profiles, weights, lifts, meals, chats, file records. 4 separate databases: <code>user_db</code>, <code>profile_db</code>, <code>chat_db</code>, <code>file_db</code>.</td></tr>
+<tr><td><b>Redis</b></td><td>In-memory key-value</td><td>Very fast, temporary data; messaging</td><td>Rate limits, revoked tokens, recent chat window, dashboard cache, and <b>events</b> (pub/sub) like "user deleted".</td></tr>
+<tr><td><b>Qdrant</b></td><td>Vector database</td><td>Finding text with similar <i>meaning</i></td><td>Chunks of uploaded documents and long-term memories, stored as embeddings.</td></tr>
+<tr><td><b>Neo4j</b></td><td>Graph database</td><td>Relationships between things</td><td>Facts like <code>(Squat) -[TARGETS]-&gt; (Quadriceps)</code> extracted from documents (GraphRAG).</td></tr>
+<tr><td><b>MinIO</b></td><td>Object storage (S3-compatible)</td><td>Storing whole files</td><td>Uploaded PDFs and generated plans/reports.</td></tr>
+</table>
+<h2>8.1 A table example (PostgreSQL)</h2>
+<pre>users
+| id | username  | email                | password_hash | role  |
+|  4 | salwaOmer | salwa...@gmail.com   | $2a$10$...    | USER  |</pre>
+<h2>8.2 Events with Redis (pub/sub)</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  A[Admin deletes a user] --> U[user-service]
+  U -->|publish events:user-deleted| R[(Redis)]
+  R --> P[profile-service<br/>deletes profile, logs]
+  R --> C[chat-service<br/>deletes chats]
+  R --> F[file-service<br/>deletes files]
+  R --> K[knowledge-service<br/>deletes vectors and memories]
+</div><div class="cap">Figure 8.1: One event, four services clean up their own data</div></div>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"We use polyglot persistence: PostgreSQL for relational data, Redis for caching, rate limits and pub/sub events, Qdrant for vector search, Neo4j for the knowledge graph, and MinIO for file storage."</div>
+
+<!-- ============ 9 ============ -->
+<h1 class="chapter">9. The AI part: Gemini, RAG, GraphRAG, memory, tools</h1>
+<h2>9.1 What is an LLM?</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>An <b>LLM</b> (Large Language Model) is an AI that has read a huge amount of text and predicts good answers word by word. GymAI uses <b>Google Gemini</b> through the <b>Spring AI</b> library. It needs an API key (<code>GEMINI_API_KEY</code>).</div>
+<ul>
+<li><b>Prompt</b>: the text you send to the model.</li>
+<li><b>System prompt</b>: hidden instructions that define the coach's personality and rules ("you are a safe, friendly fitness coach; respect injuries..."). Admins can edit it with version history.</li>
+<li><b>Hallucination</b>: when an LLM invents facts. RAG and citations reduce this.</li>
+</ul>
+<h2>9.2 RAG: Retrieval-Augmented Generation</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>Before answering, the coach first <b>looks up</b> relevant pages in trusted documents, then gives those pages to Gemini and says "answer using these, and cite them". Like an open-book exam.</div>
+<p><b>Embedding</b> = turning text into a list of numbers that represents its meaning. Texts with similar meaning get similar numbers, so we can search by meaning, not exact words.</p>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  subgraph Indexing[Step A: when a PDF is uploaded]
+    U[PDF] --> E[Extract text] --> CH[Cut into chunks] --> EM[Embeddings] --> Q[(Qdrant)]
+    CH --> T[Extract triples] --> N[(Neo4j)]
+  end
+  subgraph Answering[Step B: when a question is asked]
+    QU[Question] --> QE[Embed question] --> S[Search Qdrant<br/>dense + sparse hybrid]
+    QU --> G[Search Neo4j graph]
+    QU --> M[User memories]
+    S & G & M --> CTX[Context with sources]
+    CTX --> LLM{{Gemini}} --> A[Answer with citations 1, 2]
+  end
+</div><div class="cap">Figure 9.1: RAG has two phases: indexing and answering</div></div>
+<ul>
+<li><b>Hybrid search</b>: <i>dense</i> vectors find meaning ("leg exercise" ≈ "squat"), <i>sparse</i> search finds exact keywords. Combining both gives better results.</li>
+<li><b>GraphRAG</b>: Gemini extracts facts as triples (thing, relation, thing), e.g. <code>Squat → TARGETS → Quadriceps</code>, saved in Neo4j. Graphs answer "what is connected to what".</li>
+<li><b>Citations</b>: the answer shows [1], [2] pointing to the document or web page used.</li>
+</ul>
+<h2>9.3 Memory</h2>
+<table><tr><th>Type</th><th>Where</th><th>What</th></tr>
+<tr><td>Short-term</td><td>Redis (+ Postgres)</td><td>The last messages of the current chat, so the conversation flows.</td></tr>
+<tr><td>Long-term</td><td>knowledge-service (Qdrant)</td><td>Every 4th message, durable facts are extracted ("knee injury", "trains at home") and remembered in <b>all</b> future chats.</td></tr>
+<tr><td>User snapshot</td><td>Redis cache</td><td>Profile, health notes, recent training and meals, plans, last weekly report, sent with each message; refreshed every 4 messages.</td></tr></table>
+<h2>9.4 Tools (function calling)</h2>
+<div class="box simple"><b class="lbl">🟢 In simple words</b>The coach can not only talk but also <b>do things</b>. Gemini can decide to call a "tool", a Java function, and chat-service runs it as the user.</div>
+<ul><li>Update the profile · Log a weigh-in · Log a lift (profile-service)</li><li>Generate a PDF plan (file-service)</li><li>Search the web (Gemini Google Search; DuckDuckGo as fallback)</li></ul>
+<p>Example: the user types "I weigh 67.5 kg today". Gemini calls the <i>log weight</i> tool, the weight appears in the Progress chart, and the coach replies "Logged!".</p>
+<h2>9.5 Other AI features</h2>
+<ul>
+<li><b>Meal photo (vision)</b>: Gemini looks at a food photo and estimates calories, protein, carbs and fat.</li>
+<li><b>Weekly report</b>: Gemini summarises the week's data; a PDF is saved in Plans.</li>
+<li><b>Graceful fallback</b>: if the AI or another service is down, the user still gets a polite message and their message is saved.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"The coach uses retrieval-augmented generation: uploaded PDFs are chunked, embedded into Qdrant for hybrid dense and sparse search, and turned into knowledge-graph triples in Neo4j. At question time we merge vector results, graph facts and the user's long-term memories, and Gemini answers with citations. The model can also call tools to log data or generate PDF plans."</div>
+
+<!-- ============ 10 ============ -->
+<h1 class="chapter">10. Every feature, page by page</h1>
+<table>
+<tr><th>Page</th><th>What the user sees</th><th>Behind the scenes</th></tr>
+<tr><td>Register / Login</td><td>Create account (username, email, password ≥ 8 chars). Login with <b>username</b>.</td><td>user-service; JWT returned. Several accounts may share one email; usernames are unique.</td></tr>
+<tr><td>Onboarding / Profile</td><td>Age, gender, height, weight, goal (muscle gain, fat loss, endurance, general fitness), level; BMI; health notes; history; export JSON/PDF.</td><td>profile-service. Gender also picks the default theme.</td></tr>
+<tr><td>Dashboard</td><td>Summary cards and charts.</td><td>charts-service collects stats from other services, cached in Redis.</td></tr>
+<tr><td>Chat (coach)</td><td>Conversations, citations, generated file links; English or Arabic.</td><td>chat-service + knowledge-service + Gemini (Chapter 9).</td></tr>
+<tr><td>Progress</td><td>Weigh-ins and lifts, charts, estimated 1-rep max, PR celebration.</td><td>profile-service progress endpoints.</td></tr>
+<tr><td>Nutrition</td><td>Meal log with calories and macros; log from a photo.</td><td>profile-service; photo analysis by chat-service (Gemini vision).</td></tr>
+<tr><td>Plans</td><td>All uploaded and generated PDFs; preview and download.</td><td>file-service + MinIO.</td></tr>
+<tr><td>Achievements</td><td>Training and meal streaks, badges.</td><td>profile-service; badge rules defined by admins without code.</td></tr>
+<tr><td>Weekly report</td><td>AI summary card + PDF.</td><td>chat-service + file-service.</td></tr>
+<tr><td>Settings</td><td>Language, units, coach style, training preferences, theme, light/dark, accent colour, text size, account.</td><td>profile-service preferences + frontend <code>prefs.jsx</code>.</td></tr>
+<tr><td>Admin portal</td><td>Overview dashboards, users, coach prompt editor with versions, shared knowledge base, badge builder.</td><td>Admin endpoints (role <code>ADMIN</code>) in several services.</td></tr>
+</table>
+<div class="box tip"><b class="lbl">💡 Practise</b>Open your deployed site, log in, and click through every page while reading this table. Say out loud which service answers each page.</div>
+
+<!-- ============ 11 ============ -->
+<h1 class="chapter">11. The 5 main flows, step by step</h1>
+<h2>11.1 Sending a chat message (the most important flow!)</h2>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as Browser
+  participant G as Gateway
+  participant C as chat-service
+  participant R as Redis
+  participant P as profile-service
+  participant K as knowledge-service
+  participant AI as Gemini
+  B->>G: POST /chat/send {message}
+  G->>C: forward (token ok, rate limit ok)
+  C->>R: load recent messages
+  C->>P: get profile
+  C->>K: /retrieve: documents + graph + memories
+  C->>AI: system prompt + user data + context + history
+  AI-->>C: answer (maybe tool calls: log lift, make PDF)
+  C->>R: update window (and save to Postgres)
+  C-->>B: reply + citations + file links
+  Note over C: every 4th message: extract long-term memories
+</div><div class="cap">Figure 11.1: The chat flow</div></div>
+<ol><li>Load recent conversation (Redis, or Postgres if not cached).</li><li>Fetch the profile from profile-service.</li><li>Retrieve context from knowledge-service.</li><li>Call Gemini with everything; Gemini may call tools.</li><li>Save the turn; return the reply.</li><li>Every 4th message, save long-term memories in the background.</li></ol>
+<h2>11.2 Uploading a document</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  B[Browser uploads PDF] --> F[file-service]
+  F --> M[(MinIO: store file)]
+  F --> X[extract text + chunk]
+  X --> K[knowledge-service]
+  K --> Q[(Qdrant embeddings)]
+  K --> N[(Neo4j triples)]
+</div></div>
+<h2>11.3 Login</h2><p>See Figure 7.1.</p>
+<h2>11.4 Dashboard</h2><p>charts-service → calls stats on user, profile, chat and file services → combines → caches in Redis for a short time → returns to the browser.</p>
+<h2>11.5 Deleting a user</h2><p>See Figure 8.1: one Redis event, every service cleans its own data.</p>
+
+<!-- ============ 12 ============ -->
+<h1 class="chapter">12. Docker: running the whole project on one computer</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b><b>Docker</b> puts a program and everything it needs into a sealed box called a <b>container</b>, so it runs the same on every computer. An <b>image</b> is the recipe/frozen box; a container is a running copy. A <b>Dockerfile</b> is the recipe file. <b>Docker Compose</b> starts many containers together from one file.</div>
+<h2>12.1 A service Dockerfile (two stages)</h2>
+<pre>FROM maven:3.9-eclipse-temurin-21 AS build   # stage 1: a box with Java + Maven
+COPY pom.xml . ; COPY src ./src
+RUN mvn package -DskipTests                  # build app.jar
+
+FROM eclipse-temurin:21-jre-alpine            # stage 2: small box with only Java
+COPY --from=build /app/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]       # start the service</pre>
+<p>Two stages keep the final image small: the build tools are thrown away.</p>
+<h2>12.2 docker-compose.yml (in <code>infra/</code>)</h2>
+<p>Defines 12 containers: postgres, redis, qdrant, neo4j, minio and the 7 services, with their environment variables, volumes (saved data) and start order (<code>depends_on</code>). Only the gateway is published to the host.</p>
+<h2>12.3 Run it locally</h2>
+<pre>cp infra/.env.example infra/.env      # put GEMINI_API_KEY inside
+cd infra
+docker compose up -d --build          # build and start the backend
+cd ../frontend
+npm install                           # first time only
+npm run dev                           # open http://localhost:5173</pre>
+<div class="box warn"><b class="lbl">⚠️ Careful</b>The first build takes several minutes. <code>knowledge-service</code> may restart a few times until Qdrant is ready; that is normal. A <b>volume</b> keeps data when containers are rebuilt.</div>
+
+<!-- ============ 13 ============ -->
+<h1 class="chapter">13. Git and GitHub</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b><b>Git</b> saves the history of your code like "save points" in a game. <b>GitHub</b> stores that history online. Railway reads the code from GitHub.</div>
+<table><tr><th>Word</th><th>Meaning</th><th>Command</th></tr>
+<tr><td>Repository (repo)</td><td>The project folder with its history</td><td><code>git clone URL</code></td></tr>
+<tr><td>Commit</td><td>One save point with a message</td><td><code>git add . ; git commit -m "message"</code></td></tr>
+<tr><td>Branch</td><td>A parallel line of work; <code>main</code> is the official one</td><td><code>git checkout -b feature/x</code></td></tr>
+<tr><td>Push / Pull</td><td>Send to / get from GitHub</td><td><code>git push origin main</code>, <code>git pull</code></td></tr>
+<tr><td>Pull request (PR)</td><td>A request to merge a branch into main, with review</td><td>on GitHub</td></tr>
+<tr><td>.gitignore</td><td>Files never saved (secrets <code>.env</code>, <code>node_modules</code>)</td><td></td></tr></table>
+
+<!-- ============ 14 ============ -->
+<h1 class="chapter">14. Deployment to Railway from scratch</h1>
+<div class="box simple"><b class="lbl">🟢 In simple words</b><b>Deployment</b> = putting the app on the internet so anyone can open it with a link. <b>Railway</b> is a cloud platform: it takes the code from GitHub, builds each Dockerfile, runs the containers, and gives you a public URL. Every push to <code>main</code> redeploys automatically (<b>CI/CD</b>).</div>
+<h2>14.1 What we deployed</h2>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  GH[GitHub repo, branch main] -->|auto build on push| RW
+  subgraph RW[Railway project: private network *.railway.internal]
+    FE[frontend<br/>nginx + React build<br/>PUBLIC DOMAIN]
+    GW[api-gateway]
+    S[user · profile · chat · knowledge · file · charts]
+    DB[(Postgres · Redis)]
+    IMG[(qdrant · neo4j · minio<br/>Docker images + volumes)]
+  end
+  Internet([🌍 Users]) -->|https://frontend-production-....up.railway.app| FE
+  FE -->|/api proxied| GW --> S --> DB
+  S --> IMG
+</div><div class="cap">Figure 14.1: 13 Railway services, only the frontend is public</div></div>
+<h2>14.2 Files we added to the repo for Railway</h2>
+<ul>
+<li><code>railway.json</code> in each service folder: "build this folder with its Dockerfile".</li>
+<li><code>frontend/Dockerfile</code>: stage 1 builds React with Node; stage 2 serves it with <b>nginx</b>.</li>
+<li><code>frontend/nginx.conf.template</code>: serves the pages and forwards <code>/api</code> to <code>API_GATEWAY_URL</code> (the gateway on the private network).</li>
+<li>Redis password support (<code>REDIS_PASSWORD</code>), because Railway's Redis has a password.</li>
+<li><code>docs/RAILWAY.md</code>: the setup guide.</li>
+</ul>
+<h2>14.3 The steps, from zero</h2>
+<ol>
+<li><b>Sign in</b> at railway.com with GitHub and allow access to the repository.</li>
+<li><b>New project</b>.</li>
+<li><b>Add databases</b>: + Create → Database → PostgreSQL, and → Redis.</li>
+<li><b>Add Docker images</b>: <code>qdrant/qdrant:latest</code>, <code>neo4j:5-community</code>, <code>quay.io/minio/minio:latest</code>; rename them qdrant/neo4j/minio; attach volumes (<code>/qdrant/storage</code>, <code>/data</code>, <code>/data</code>); MinIO start command <code>minio server /data --console-address :9001</code>.</li>
+<li><b>Create 4 databases</b> in Postgres (Console → <code>psql</code>): <code>CREATE DATABASE user_db;</code> and the same for <code>profile_db</code>, <code>chat_db</code>, <code>file_db</code>.</li>
+<li><b>Add 8 GitHub services</b> from the repo, setting <b>Root Directory</b> for each: <code>backend/services/&lt;name&gt;</code> for the 7 services and <code>frontend</code>. Name each exactly like its folder.</li>
+<li><b>Volume</b> on user-service at <code>/app/keys</code> (keeps the JWT signing key, so users stay logged in after redeploys).</li>
+<li><b>Variables</b> (Raw Editor): Redis and service hosts for all backend services, <code>DB_*</code> for the 4 services with a database, Gemini key, Neo4j and MinIO credentials, <code>PORT=8080</code> on the gateway, <code>API_GATEWAY_URL</code> on the frontend.</li>
+<li><b>Deploy</b>, wait for all services to be green (Java builds take minutes).</li>
+<li><b>Generate Domain</b> for the frontend only (port 8080). Open it and log in.</li>
+</ol>
+<h2>14.4 Problems we actually met (great oral material!)</h2>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>"Railpack failed to prepare the build"</td><td>Root Directory was empty, so Railway saw only folders at the repo root.</td><td>Set Root Directory to the service folder (e.g. <code>frontend</code>).</td></tr>
+<tr><td>api-gateway crashed: cannot bind <code>spring.data.redis.port</code></td><td>The variable reference <code>${{Redis.REDISPORT}}</code> resolved to empty.</td><td>Use <code>REDIS_PORT=6379</code> and check reference names match the service names exactly.</td></tr>
+<tr><td>"Username or email already in use" for a second account</td><td>The email column was unique.</td><td>Code change: only username is unique; a startup step removes the old database constraint.</td></tr></table>
+<div class="box oral"><b class="lbl">🎤 Say this in the oral</b>"We deployed on Railway. Each microservice is a Railway service built from its own Dockerfile using a root directory and a railway.json file. Services talk over Railway's private network using *.railway.internal hostnames. Only the frontend, served by nginx, has a public domain, and it proxies /api to the gateway. Every push to main triggers an automatic redeploy."</div>
+
+<!-- ============ 15 ============ -->
+<h1 class="chapter">15. Oral exam preparation</h1>
+<h2>15.1 Your 5-minute presentation outline</h2>
+<ol>
+<li><b>Problem</b> (30 s): personal coaching is expensive; generic chatbots don't know you and hallucinate.</li>
+<li><b>Solution</b> (30 s): GymAI, a personalised AI coach with memory, citations and tracking.</li>
+<li><b>Live demo</b> (2 min): login → chat question with citation → "log my weight 67.5" → Progress chart updates → generate a plan PDF → dashboard → Arabic switch.</li>
+<li><b>Architecture</b> (1.5 min): Figure 6.1 + RAG Figure 9.1.</li>
+<li><b>Deployment and conclusion</b> (30 s): Docker, Railway, future work.</li>
+</ol>
+<h2>15.2 Likely questions and model answers</h2>
+<table>
+<tr><th style="width:36%">Question</th><th>Model answer</th></tr>
+<tr><td>Why microservices and not one application?</td><td>Each part can be developed, deployed and scaled independently, failures are isolated, and each service owns its data. The trade-off is more complexity, which we handled with Docker Compose and a gateway.</td></tr>
+<tr><td>What does the API gateway do?</td><td>Single entry point: routing, JWT validation, token revocation check in Redis, and per-user rate limiting.</td></tr>
+<tr><td>How does login work?</td><td>BCrypt checks the password; user-service issues an RS256 JWT; services verify it with the public key from the JWKS endpoint.</td></tr>
+<tr><td>How does logout work if JWTs are stateless?</td><td>We store revoked token IDs in Redis until they expire; the gateway rejects them.</td></tr>
+<tr><td>What is RAG and why use it?</td><td>Retrieve relevant document chunks first, then generate the answer from them. It reduces hallucination and allows citations.</td></tr>
+<tr><td>What is an embedding?</td><td>A vector of numbers representing meaning; similar meaning gives close vectors, enabling semantic search in Qdrant.</td></tr>
+<tr><td>Why both Qdrant and Neo4j?</td><td>Qdrant finds similar text; Neo4j stores relationships (exercise targets muscle). Together they give richer context (GraphRAG).</td></tr>
+<tr><td>How does the coach remember the user?</td><td>Short-term window in Redis, plus long-term facts extracted every 4 messages and retrieved in every chat, plus a cached user data snapshot.</td></tr>
+<tr><td>What are tools / function calling?</td><td>Gemini can request Java functions (log weight, update profile, generate PDF, web search) which chat-service executes on behalf of the user.</td></tr>
+<tr><td>What happens if Gemini is down?</td><td>Graceful fallback: the user gets a friendly message and the message is still saved.</td></tr>
+<tr><td>How do services stay consistent when a user is deleted?</td><td>user-service publishes a Redis event; each service deletes its own data (event-driven).</td></tr>
+<tr><td>Why Redis?</td><td>In-memory and fast: caching, rate limits, revoked tokens, chat windows and pub/sub events.</td></tr>
+<tr><td>Why Docker?</td><td>Same environment everywhere; one command starts 12 containers; easy deployment.</td></tr>
+<tr><td>How did you deploy?</td><td>Railway: one service per Dockerfile, private networking, environment variables, only the frontend public, auto-deploy from GitHub main.</td></tr>
+<tr><td>How do you protect the AI cost?</td><td>Stricter rate limit on /chat/send, caching the user snapshot, and memory extraction only every 4 messages.</td></tr>
+<tr><td>Limitations / future work?</td><td>Gemini free-tier limits, no mobile app yet, could add wearables integration, automated tests in CI, Kubernetes scaling, and monitoring.</td></tr>
+<tr><td>What was the hardest part?</td><td>Making many services work together (auth across services, retrieval, deployment configuration). Example: debugging Railway variables and root directories.</td></tr>
+</table>
+<div class="box tip"><b class="lbl">💡 If you don't know an answer</b>Say calmly: "I'm not sure about that detail, but what I know is..." and connect it to something you know. Never invent. Examiners value honesty.</div>
+
+<!-- ============ 16 ============ -->
+<h1 class="chapter">16. The 46-day study plan</h1>
+<p>About 2 hours a day. Each day: read → draw → explain aloud → look at the real app/code → answer questions. Days marked 🔁 are review days. Adjust if needed, but do not skip review days.</p>
+<table>
+<tr><th style="width:15%">Date</th><th style="width:30%">Topic</th><th>What to do</th></tr>
+<tr class="week"><td colspan="3">Week 1: Foundations</td></tr>
+<tr><td>Thu 17 Dec</td><td>Ch. 1–2: Big picture</td><td>Read; open the live site and click every page; learn the restaurant analogy.</td></tr>
+<tr><td>Fri 18 Dec</td><td>Ch. 3.1–3.3: Client/server, HTTP, JSON</td><td>Write 5 example requests with method + URL + status code.</td></tr>
+<tr><td>Sat 19 Dec</td><td>Ch. 3.4–3.6: API, REST, ports</td><td>List the port of every service from memory.</td></tr>
+<tr><td>Sun 20 Dec</td><td>Tech stack table</td><td>Explain each technology in one sentence aloud.</td></tr>
+<tr><td>Mon 21 Dec</td><td>Ch. 4: Frontend</td><td>Open <code>frontend/src</code>; find each file from table 4.1.</td></tr>
+<tr><td>Tue 22 Dec</td><td>Frontend: components, state, proxy, RTL</td><td>Switch the app to Arabic; draw Figure 4.1.</td></tr>
+<tr><td>Wed 23 Dec</td><td>🔁 Review week 1</td><td>Draw Figure 2.1 from memory; answer: what is an API? what is JSON?</td></tr>
+<tr class="week"><td colspan="3">Week 2: Backend and architecture</td></tr>
+<tr><td>Thu 24 Dec</td><td>Ch. 5.1: Spring Boot layers</td><td>Open <code>user-service</code>; find controller, service, repository, entity.</td></tr>
+<tr><td>Fri 25 Dec</td><td>Ch. 5.2: Maven, JAR, JPA, env variables</td><td>Read one <code>application.yml</code>; spot the <code>${...}</code> variables.</td></tr>
+<tr><td>Sat 26 Dec</td><td>Ch. 6.1: Why microservices</td><td>Make your own advantages/disadvantages list.</td></tr>
+<tr><td>Sun 27 Dec</td><td>Ch. 6.2: Architecture diagram</td><td>Draw Figure 6.1 three times until it is perfect.</td></tr>
+<tr><td>Mon 28 Dec</td><td>Ch. 6.3: gateway, user, profile services</td><td>One paragraph per service in your own words.</td></tr>
+<tr><td>Tue 29 Dec</td><td>Ch. 6.3: chat, knowledge, file, charts</td><td>Same as yesterday.</td></tr>
+<tr><td>Wed 30 Dec</td><td>🔁 Review week 2</td><td>Explain the architecture in 2 minutes; record yourself.</td></tr>
+<tr class="week"><td colspan="3">Week 3: Security and data</td></tr>
+<tr><td>Thu 31 Dec</td><td>Ch. 7.1–7.2: Hashing and JWT</td><td>Draw Figure 7.1 (login sequence).</td></tr>
+<tr><td>Fri 1 Jan</td><td>Ch. 7.3: JWKS, revocation, roles, rate limit</td><td>Rest day option: light reading only.</td></tr>
+<tr><td>Sat 2 Jan</td><td>Ch. 8: PostgreSQL</td><td>Explain tables, rows, columns; 4 databases and why.</td></tr>
+<tr><td>Sun 3 Jan</td><td>Ch. 8: Redis</td><td>List the 5 things Redis does in GymAI.</td></tr>
+<tr><td>Mon 4 Jan</td><td>Ch. 8: Qdrant, Neo4j, MinIO</td><td>One real-life analogy for each.</td></tr>
+<tr><td>Tue 5 Jan</td><td>Ch. 8.2: Events</td><td>Draw Figure 8.1; explain "database per service".</td></tr>
+<tr><td>Wed 6 Jan</td><td>🔁 Review week 3</td><td>Answer the security and data questions in Ch. 15 aloud.</td></tr>
+<tr class="week"><td colspan="3">Week 4: The AI</td></tr>
+<tr><td>Thu 7 Jan</td><td>Ch. 9.1: LLM, prompts, hallucination</td><td>Ask the coach 3 questions; notice how it uses your data.</td></tr>
+<tr><td>Fri 8 Jan</td><td>Ch. 9.2: RAG and embeddings</td><td>Draw Figure 9.1; explain open-book exam analogy.</td></tr>
+<tr><td>Sat 9 Jan</td><td>Ch. 9.2: Hybrid search and GraphRAG</td><td>Write 3 example triples about exercises.</td></tr>
+<tr><td>Sun 10 Jan</td><td>Ch. 9.3: Memory</td><td>Tell the coach a fact; open a new chat; check it remembers.</td></tr>
+<tr><td>Mon 11 Jan</td><td>Ch. 9.4–9.5: Tools, vision, reports</td><td>In chat: "log my weight 67 kg" and watch Progress update; log a meal photo.</td></tr>
+<tr><td>Tue 12 Jan</td><td>Ch. 11.1: Chat flow</td><td>Draw Figure 11.1 from memory; say the 6 steps.</td></tr>
+<tr><td>Wed 13 Jan</td><td>🔁 Review week 4</td><td>Answer all AI questions in Ch. 15 without looking.</td></tr>
+<tr class="week"><td colspan="3">Week 5: Features, Docker, deployment</td></tr>
+<tr><td>Thu 14 Jan</td><td>Ch. 10: Features page by page</td><td>Click every page; say which service answers each.</td></tr>
+<tr><td>Fri 15 Jan</td><td>Ch. 11.2–11.5: Other flows</td><td>Upload a PDF in Plans; ask the coach about it; see the citation.</td></tr>
+<tr><td>Sat 16 Jan</td><td>Ch. 12: Docker</td><td>Explain image vs container; read one Dockerfile line by line.</td></tr>
+<tr><td>Sun 17 Jan</td><td>Ch. 12: Compose and running locally</td><td>Read <code>infra/docker-compose.yml</code>; find the 12 containers.</td></tr>
+<tr><td>Mon 18 Jan</td><td>Ch. 13: Git and GitHub</td><td>Look at the commit history on GitHub.</td></tr>
+<tr><td>Tue 19 Jan</td><td>Ch. 14.1–14.3: Railway deployment</td><td>Open Railway; match every box to Figure 14.1.</td></tr>
+<tr><td>Wed 20 Jan</td><td>Ch. 14.4 + 🔁 review week 5</td><td>Explain the 3 problems and fixes; draw Figure 14.1.</td></tr>
+<tr class="week"><td colspan="3">Week 6: Presentation practice</td></tr>
+<tr><td>Thu 21 Jan</td><td>Ch. 15.1: Presentation outline</td><td>Write your own script; prepare slides if required.</td></tr>
+<tr><td>Fri 22 Jan</td><td>Demo practice</td><td>Do the live demo 3 times; time it (≈2 min).</td></tr>
+<tr><td>Sat 23 Jan</td><td>Q&amp;A part 1</td><td>First half of the questions table, aloud.</td></tr>
+<tr><td>Sun 24 Jan</td><td>Q&amp;A part 2</td><td>Second half of the questions table, aloud.</td></tr>
+<tr><td>Mon 25 Jan</td><td>Mock oral 1</td><td>A friend/family member asks random questions from Ch. 15.</td></tr>
+<tr><td>Tue 26 Jan</td><td>Weak points</td><td>Re-read the chapters where you hesitated.</td></tr>
+<tr><td>Wed 27 Jan</td><td>Glossary (Ch. 17)</td><td>Cover the meanings; explain every word.</td></tr>
+<tr class="week"><td colspan="3">Final days</td></tr>
+<tr><td>Thu 28 Jan</td><td>Mock oral 2 (full)</td><td>Presentation + demo + 10 questions, timed.</td></tr>
+<tr><td>Fri 29 Jan</td><td>Light review</td><td>Re-draw the 4 key diagrams: 2.1, 6.1, 9.1, 11.1.</td></tr>
+<tr><td>Sat 30 Jan</td><td>Check and rest</td><td>Check the live site works, Gemini key has quota, laptop charged. Sleep early!</td></tr>
+<tr class="exam"><td>Sun 31 Jan</td><td>🎓 ORAL EXAM</td><td>Breathe. Start with the big picture. You know this project.</td></tr>
+</table>
+<div class="box warn"><b class="lbl">⚠️ Before the exam day</b>Gemini free tier allows only about 20 requests a day. Do not use up the quota on the day of the oral; if possible use a key with billing for the demo. Check the Railway credit too.</div>
+
+<!-- ============ 17 ============ -->
+<h1 class="chapter">17. Glossary</h1>
+<table>
+<tr><th style="width:24%">Word</th><th>Simple meaning</th></tr>
+<tr><td>API</td><td>A list of requests a server accepts.</td></tr>
+<tr><td>API Gateway</td><td>The single front door that routes requests to services.</td></tr>
+<tr><td>BCrypt / hash</td><td>One-way scrambling of passwords.</td></tr>
+<tr><td>Cache</td><td>A quick temporary copy to avoid slow work.</td></tr>
+<tr><td>CI/CD</td><td>Automatic build and deploy after each push.</td></tr>
+<tr><td>Chunk</td><td>A small piece of a document.</td></tr>
+<tr><td>Citation</td><td>A reference [1] showing where an answer came from.</td></tr>
+<tr><td>Component (React)</td><td>A reusable piece of a web page.</td></tr>
+<tr><td>Container / Image</td><td>A running sealed box / the recipe for that box.</td></tr>
+<tr><td>CORS</td><td>Browser rule about which sites may call an API.</td></tr>
+<tr><td>DTO</td><td>The shape of data sent in and out of an API.</td></tr>
+<tr><td>Embedding</td><td>Numbers that represent the meaning of text.</td></tr>
+<tr><td>Endpoint</td><td>One URL + method of an API.</td></tr>
+<tr><td>Entity</td><td>Java class mapped to a database table.</td></tr>
+<tr><td>Environment variable</td><td>A setting given from outside the code.</td></tr>
+<tr><td>Event / pub-sub</td><td>One service announces something; others listen and react.</td></tr>
+<tr><td>Fallback</td><td>A backup behaviour when something fails.</td></tr>
+<tr><td>GraphRAG</td><td>RAG that also uses a knowledge graph.</td></tr>
+<tr><td>Hallucination</td><td>When an AI invents facts.</td></tr>
+<tr><td>JWT</td><td>A signed login ticket.</td></tr>
+<tr><td>JWKS</td><td>Published public keys used to verify JWTs.</td></tr>
+<tr><td>LLM</td><td>Large Language Model, e.g. Gemini.</td></tr>
+<tr><td>Microservice</td><td>A small independent service with one job.</td></tr>
+<tr><td>Monolith</td><td>One big application doing everything.</td></tr>
+<tr><td>nginx</td><td>A web server that serves the frontend and forwards /api.</td></tr>
+<tr><td>Port</td><td>A numbered door on a computer for one server.</td></tr>
+<tr><td>Prompt / system prompt</td><td>Text sent to the AI / hidden rules for the AI.</td></tr>
+<tr><td>RAG</td><td>Retrieve documents first, then generate the answer.</td></tr>
+<tr><td>Rate limiting</td><td>Maximum requests per time per user.</td></tr>
+<tr><td>Repository (code)</td><td>The layer that reads/writes the database.</td></tr>
+<tr><td>REST</td><td>A style of API using URLs and HTTP methods.</td></tr>
+<tr><td>Revocation</td><td>Cancelling a token before it expires (logout).</td></tr>
+<tr><td>Root Directory</td><td>The folder Railway builds for a service.</td></tr>
+<tr><td>RS256</td><td>Signing with a private key and verifying with a public key.</td></tr>
+<tr><td>RTL</td><td>Right-to-left layout (Arabic).</td></tr>
+<tr><td>Spring Boot</td><td>Java toolkit for building servers quickly.</td></tr>
+<tr><td>Tool / function calling</td><td>The AI asks the app to run a function.</td></tr>
+<tr><td>Triple</td><td>A fact as (thing, relation, thing).</td></tr>
+<tr><td>Vector database</td><td>A database that searches by meaning (Qdrant).</td></tr>
+<tr><td>Volume</td><td>Storage that survives container restarts.</td></tr>
+</table>
+<div class="box simple" style="margin-top:20px"><b class="lbl">🌟 Final words</b>This project is big, but every part has a simple idea behind it. Study a little every day, draw the diagrams, and explain things out loud. By 31 January you will tell the story of GymAI with confidence. Good luck! 💪</div>
+</body>
+</html>

@@ -6,8 +6,8 @@ param([Parameter(Mandatory)][ValidateSet('stop','start')][string]$Action)
 
 # Edit these names to match EXACTLY what the Railway canvas shows.
 $apps = @('frontend','api-gateway','user-service','profile-service','chat-service',
-          'knowledge-service','file-service','charts-service')
-$dbs  = @('Redis','qdrant','neo4j','minio','Postgres','Postgres-1','Postgres-2','Postgres-3')
+          'knowledge-service','file-service','chart-service')
+$dbs  = @('Console','Bucket','minio','qdrant','neo4j','Redis','Postgres')
 
 # Stop apps before databases; start databases before apps.
 $order = if ($Action -eq 'stop') { $apps + $dbs } else { $dbs + $apps }

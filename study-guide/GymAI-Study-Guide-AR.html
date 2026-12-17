@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل دراسة GymAI</title>
+<link rel="stylesheet" href="style.css">
+<style> body { font-family: "Segoe UI", Tahoma, "Arabic Typesetting", Arial, sans-serif; font-size: 11.5pt; line-height: 1.75; } th { text-align: right; } .en { direction: ltr; unicode-bidi: isolate; } </style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor:'#eef7f2', primaryBorderColor:'#0e8f62', primaryTextColor:'#1d2330', lineColor:'#5b6475', fontFamily:'Segoe UI, Tahoma, Arial', fontSize:'14px' }, flowchart:{ htmlLabels:true, curve:'basis' }, sequence:{ mirrorActors:false, wrap:true, width:105, actorMargin:14, messageFontSize:15, actorFontSize:15, noteFontSize:14, messageMargin:30 } });</script>
+</head>
+<body>
+
+<!-- ============ الغلاف ============ -->
+<div class="cover">
+  <div style="font-size:54pt">🏋️</div>
+  <h1>GymAI: مساعد اللياقة بالذكاء الاصطناعي</h1>
+  <div class="sub">الدليل الدراسي الكامل لمشروع التخرج<br>من الصفر إلى مناقشة شفوية بثقة</div>
+  <div class="badge">موعد المناقشة: 31 يناير 2027</div>
+  <div class="meta">شرح مبسّط لكل نقطة · رسومات ومخططات انسيابية · النشر من الصفر<br>خطة دراسة 46 يومًا (17 ديسمبر 2026 ← 31 يناير 2027) · أسئلة المناقشة المتوقعة مع إجاباتها</div>
+</div>
+
+<!-- ============ الفهرس ============ -->
+<div class="toc">
+<h1 style="color:#0e8f62">فهرس المحتويات</h1>
+<ol>
+<li><span class="n">1</span>كيف تستخدمين هذا الدليل</li>
+<li><span class="n">2</span>الصورة الكاملة: ما هو GymAI؟</li>
+<li><span class="n">3</span>أساسيات الويب التي يجب معرفتها أولًا</li>
+<li><span class="n">4</span>الواجهة الأمامية Frontend (ما يراه المستخدم)</li>
+<li><span class="n">5</span>الواجهة الخلفية Backend: لغة Java وإطار Spring Boot</li>
+<li><span class="n">6</span>الخدمات المصغّرة Microservices وبوابة API</li>
+<li><span class="n">7</span>الأمان: الحسابات وكلمات المرور والتوكن</li>
+<li><span class="n">8</span>أين تُحفظ البيانات (5 قواعد بيانات)</li>
+<li><span class="n">9</span>جزء الذكاء الاصطناعي: Gemini و RAG و GraphRAG والذاكرة والأدوات</li>
+<li><span class="n">10</span>كل ميزة، صفحة بصفحة</li>
+<li><span class="n">11</span>أهم 5 مسارات عمل خطوة بخطوة</li>
+<li><span class="n">12</span>Docker: تشغيل المشروع كاملًا على جهاز واحد</li>
+<li><span class="n">13</span>Git و GitHub</li>
+<li><span class="n">14</span>النشر على Railway من الصفر</li>
+<li><span class="n">15</span>التحضير للمناقشة: أسئلة وإجابات نموذجية</li>
+<li><span class="n">16</span>خطة الدراسة لـ 46 يومًا (يومًا بيوم)</li>
+<li><span class="n">17</span>قاموس المصطلحات</li>
+</ol>
+<div class="box tip"><b class="lbl">💡 وعد هذا الدليل</b>لا تحتاجين أي خبرة سابقة في البرمجة. كل كلمة صعبة مشروحة عند أول ظهور لها. إذا درستِ جزءًا صغيرًا كل يوم حسب الخطة في الفصل 16، ستفهمين المشروع كاملًا وتستطيعين شرحه بهدوء في المناقشة.</div>
+</div>
+
+<!-- ============ 1 ============ -->
+<h1 class="chapter">1. كيف تستخدمين هذا الدليل</h1>
+<p>هذا الدليل هو مادتك الدراسية. اقرئيه بالترتيب، فكل فصل يبني على الذي قبله. في كل فصل ستجدين هذه الصناديق:</p>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>شرح قصير من الحياة اليومية. إذا تذكرتِ شيئًا واحدًا فقط، فتذكري هذا الصندوق.</div>
+<div class="box tip"><b class="lbl">💡 نصيحة</b>مساعدة إضافية أو طريقة للحفظ.</div>
+<div class="box warn"><b class="lbl">⚠️ انتبهي</b>خطأ شائع أو نقطة يحب الممتحنون السؤال عنها.</div>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b>جملة جاهزة تقولينها للجنة (باللغة الإنجليزية لأن المناقشة غالبًا بالإنجليزية).</div>
+<h2>طريقة الدراسة اليومية (حوالي ساعتين)</h2>
+<ol>
+<li><b>اقرئي</b> صفحات اليوم من الخطة (الفصل 16) ببطء ومعك قلم.</li>
+<li><b>ارسمي</b> مخطط اليوم من الذاكرة على ورقة. الرسم = الفهم.</li>
+<li><b>اشرحي بصوت عالٍ</b> ما تعلمتِه في دقيقتين وكأنك تعلّمين صديقة، وسجّلي صوتك على الهاتف.</li>
+<li><b>شاهدي</b> الشيء الحقيقي: افتحي الموقع وجرّبي الميزة، أو افتحي الملف في المشروع.</li>
+<li><b>أجيبي</b> عن أسئلة المناقشة الخاصة بالموضوع من الفصل 15 دون النظر.</li>
+</ol>
+<div class="box tip"><b class="lbl">💡 القاعدة الذهبية</b>اللجنة لا تتوقع أن تحفظي كل سطر من الكود. تتوقع أن تشرحي <b>ماذا يفعل كل جزء، ولماذا هو موجود، وكيف تتواصل الأجزاء مع بعضها</b>. وهذا بالضبط ما يركّز عليه الدليل.</div>
+
+<!-- ============ 2 ============ -->
+<h1 class="chapter">2. الصورة الكاملة: ما هو GymAI؟</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>GymAI موقع ويب يتحدث فيه الشخص مع <b>مدرّب لياقة ذكي (AI)</b>. المدرب يعرف الشخص (العمر، الوزن، الهدف، الإصابات، التمارين، الوجبات)، ويجيب من مستندات موثوقة، ويصنع خطط تمارين ووجبات كملفات PDF، ويتابع التقدّم برسوم بيانية وأوسمة.</div>
+<h2>المشكلة التي يحلّها</h2>
+<p>المدرب الشخصي مكلف وغير متاح طوال الوقت. وروبوتات المحادثة العامة لا تعرفك وأحيانًا تخترع معلومات. GymAI يقدم مدربًا <b>شخصيًا</b> (يعرف بياناتك)، و<b>موثوقًا</b> (يجيب من مستندات ويعرض مصادر مثل [1] و[2])، و<b>عمليًا</b> (يسجل تقدمك ويصنع الخطط).</p>
+<h2>ماذا يستطيع المستخدم أن يفعل</h2>
+<div class="two">
+<div class="card"><h4>💬 المحادثة مع المدرب</h4>اسألي أي شيء عن التمرين والأكل. المدرب يتذكرك في كل المحادثات.</div>
+<div class="card"><h4>📈 متابعة التقدم</h4>تسجيل الوزن والأوزان المرفوعة، رسوم بيانية، أرقام قياسية شخصية (PR) وتقدير أقصى تكرار واحد (1RM).</div>
+<div class="card"><h4>🍽️ تسجيل الوجبات</h4>اكتبي الوجبة، أو صوّريها والذكاء الاصطناعي يقدّر السعرات والبروتين.</div>
+<div class="card"><h4>📄 الخطط</h4>رفع مستندات PDF، وتنزيل الخطط التي يصنعها المدرب.</div>
+<div class="card"><h4>🏆 الإنجازات</h4>سلاسل أيام متتالية وأوسمة للتحفيز.</div>
+<div class="card"><h4>📊 تقرير أسبوعي ذكي</h4>ملخص أسبوعك، وأيضًا كملف PDF.</div>
+<div class="card"><h4>⚙️ الإعدادات</h4>عربي/إنجليزي، الوحدات، أسلوب المدرب، الثيمات، الوضع الفاتح/الداكن.</div>
+<div class="card"><h4>🛡️ بوابة المشرف</h4>المشرف يدير المستخدمين، يعدّل تعليمات المدرب، يضيف المعرفة، ويصمم الأوسمة.</div>
+</div>
+<h2>المشروع في صورة واحدة</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  U([👩 المستخدم في المتصفح]) --> F[الواجهة الأمامية<br/>موقع React]
+  F -->|طلبات /api| G[بوابة API<br/>الباب الأمامي]
+  G --> S[7 خدمات خلفية صغيرة<br/>Java Spring Boot]
+  S --> D[(قواعد البيانات<br/>Postgres, Redis, Qdrant,<br/>Neo4j, MinIO)]
+  S --> AI{{ذكاء Google Gemini}}
+</div><div class="cap">شكل 2.1: الطبقات الثلاث: الواجهة الأمامية، الخلفية، البيانات والذكاء الاصطناعي</div></div>
+<div class="box tip"><b class="lbl">💡 تشبيه المطعم (استخدميه في المناقشة!)</b>
+<ul>
+<li><b>الواجهة الأمامية</b> = صالة المطعم وقائمة الطعام: ما يراه الزبون.</li>
+<li><b>بوابة API</b> = موظف الاستقبال على الباب: يتحقق من حجزك (توكن الدخول) ويوجهك للطاولة الصحيحة.</li>
+<li><b>الخدمات المصغّرة</b> = أقسام المطبخ: المشاوي، السلطات، الحلويات. كل قسم له مهمة واحدة.</li>
+<li><b>قواعد البيانات</b> = الثلاجات والمخازن.</li>
+<li><b>Gemini</b> = طاهٍ ذكي جدًا نستدعيه للأطباق الخاصة.</li>
+</ul></div>
+<h2>التقنيات المستخدمة (Tech stack)</h2>
+<table>
+<tr><th>الطبقة</th><th>التقنية</th><th>المعنى المبسط</th></tr>
+<tr><td>الواجهة الأمامية</td><td class="en">React 18 + Vite</td><td>مكتبة JavaScript لبناء صفحات الويب من قطع قابلة لإعادة الاستخدام. Vite يشغّلها ويجهزها بسرعة.</td></tr>
+<tr><td>الخلفية</td><td class="en">Java 21, Spring Boot 4</td><td>Java لغة برمجة، و Spring Boot مجموعة أدوات تسهّل بناء خوادم الويب.</td></tr>
+<tr><td>البوابة</td><td class="en">Spring Cloud Gateway</td><td>باب الدخول الوحيد الذي يوجّه الطلبات.</td></tr>
+<tr><td>الأمان</td><td class="en">Spring Security, JWT (RS256)</td><td>تذاكر دخول موقّعة بمفتاح سري.</td></tr>
+<tr><td>الذكاء الاصطناعي</td><td class="en">Spring AI + Google Gemini</td><td>النموذج اللغوي الذي يكتب إجابات المدرب ويقرأ الصور ويصنع الـ embeddings.</td></tr>
+<tr><td>البيانات</td><td class="en">PostgreSQL, Redis, Qdrant, Neo4j, MinIO</td><td>خمسة أنظمة تخزين، كل واحد ممتاز في شيء (الفصل 8).</td></tr>
+<tr><td>البنية التحتية</td><td class="en">Docker, Docker Compose, Railway</td><td>تغليف وتشغيل كل شيء، محليًا وعلى الإنترنت.</td></tr>
+</table>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"GymAI is a personalised AI fitness coach. It is built as a React frontend and seven Spring Boot microservices behind an API gateway. The coach uses Google Gemini with retrieval-augmented generation, so it answers from real documents with citations, and it remembers each user across conversations."</span></div>
+
+<!-- ============ 3 ============ -->
+<h1 class="chapter">3. أساسيات الويب التي يجب معرفتها أولًا</h1>
+<h2>3.1 العميل والخادم (Client و Server)</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>العميل</b> يسأل، و<b>الخادم</b> يجيب. المتصفح عميل. البرنامج الذي ينتظر الأسئلة على جهاز آخر هو خادم.</div>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as المتصفح (عميل)
+  participant S as الخادم
+  B->>S: طلب: أعطني ملفي الشخصي
+  S-->>B: رد: {"age":21, "goal":"fat_loss"}
+</div><div class="cap">شكل 3.1: طلب واحد، ورد واحد</div></div>
+<h2>3.2 بروتوكول HTTP والعنوان URL والطرق</h2>
+<p><b>HTTP</b> هو اللغة التي يتحدث بها المتصفح والخادم. <b>URL</b> هو العنوان، مثل <code>https://site.app/api/v1/profile/me</code>. لكل طلب <b>طريقة (method)</b> وهي مثل الفعل:</p>
+<table>
+<tr><th>الطريقة</th><th>المعنى</th><th>مثال في GymAI</th></tr>
+<tr><td class="en">GET</td><td>قراءة شيء</td><td><code>GET /api/v1/profile/me</code>: قراءة ملفي</td></tr>
+<tr><td class="en">POST</td><td>إنشاء أو إرسال</td><td><code>POST /api/v1/chat/send</code>: إرسال رسالة للمدرب</td></tr>
+<tr><td class="en">PUT / PATCH</td><td>تعديل</td><td><code>PUT /api/v1/profile/me</code>: تعديل ملفي</td></tr>
+<tr><td class="en">DELETE</td><td>حذف</td><td><code>DELETE /api/v1/files/{id}</code>: حذف ملف</td></tr>
+</table>
+<p>الخادم يرد بـ <b>رمز حالة (status code)</b>: <code>200</code> تم بنجاح، <code>201</code> تم الإنشاء، <code>400</code> طلب خاطئ (خطأ منك)، <code>401</code> غير مسجّل دخول، <code>403</code> غير مسموح، <code>404</code> غير موجود، <code>429</code> طلبات كثيرة جدًا، <code>500</code> خطأ في الخادم.</p>
+<h2>3.3 صيغة JSON</h2>
+<p><b>JSON</b> صيغة نصية لإرسال البيانات، وشكلها هكذا:</p>
+<pre>{ "username": "salwaOmer", "goal": "fat_loss", "weightKg": 67.5 }</pre>
+<h2>3.4 الـ API و REST</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>API</b> هو قائمة الطلبات التي يقبلها الخادم (مثل قائمة الطعام). <b>REST</b> أسلوب لتنظيم هذه القائمة: نستخدم العناوين للأشياء (<code>/profile</code>، <code>/files</code>) وطرق HTTP للأفعال. كل عناوين GymAI تبدأ بـ <code>/api/v1/</code> أي "الإصدار الأول".</div>
+<h2>3.5 المنافذ (Ports) و localhost</h2>
+<p>الجهاز الواحد يمكن أن يشغّل عدة خوادم، كل خادم يستمع على <b>منفذ</b> (رقم باب). <code>localhost</code> تعني "هذا الجهاز نفسه". في GymAI: الواجهة <code>5173</code>، البوابة <code>8080</code>، الخدمات <code>8081–8086</code>.</p>
+<h2>3.6 الواجهة الأمامية مقابل الخلفية</h2>
+<table><tr><th>الواجهة الأمامية Frontend</th><th>الخلفية Backend</th></tr>
+<tr><td>تعمل في المتصفح: أزرار، صفحات، ألوان. مكتوبة بـ JavaScript (React).</td><td>تعمل على الخادم: القواعد، الأمان، البيانات، الذكاء الاصطناعي. مكتوبة بـ Java (Spring Boot).</td></tr></table>
+<div class="box warn"><b class="lbl">⚠️ انتبهي</b>لا نعتمد على الواجهة الأمامية للأمان أبدًا، لأن أي شخص يستطيع تغيير ما يعمل في متصفحه. لذلك كل الفحوصات (الدخول، الصلاحيات، الحدود) تتم في الخلفية.</div>
+
+<!-- ============ 4 ============ -->
+<h1 class="chapter">4. الواجهة الأمامية Frontend</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>الواجهة الأمامية هي الموقع نفسه. مبنية بـ <b>React</b> التي تبني الصفحات من قطع صغيرة قابلة لإعادة الاستخدام تسمى <b>مكوّنات (components)</b> مثل قطع الليغو. و<b>Vite</b> هي الأداة التي تشغّلها أثناء التطوير وتجهّزها للنشر.</div>
+<h2>4.1 مجلد <code>frontend/src</code></h2>
+<table>
+<tr><th>الملف</th><th>وظيفته</th></tr>
+<tr><td><code>main.jsx</code></td><td>نقطة البداية: يضع التطبيق في الصفحة.</td></tr>
+<tr><td><code>App.jsx</code></td><td>المكوّن الرئيسي: يقرر أي صفحة تظهر (دخول، لوحة، محادثة...).</td></tr>
+<tr><td><code>api.js</code></td><td>كل الاتصالات بالخلفية. يحفظ توكن الدخول ويرسله مع كل طلب.</td></tr>
+<tr><td><code>i18n.jsx</code></td><td>الترجمة: إنجليزي وعربي، واتجاه من اليمين لليسار (RTL) للعربية.</td></tr>
+<tr><td><code>prefs.jsx</code></td><td>تفضيلات المستخدم: الوحدات، الثيم، حجم الخط.</td></tr>
+<tr><td><code>index.css</code></td><td>نظام التصميم: الألوان والخطوط والثيمات الثلاثة (Gym floor و Iron و Bloom).</td></tr>
+<tr><td><code>components/</code></td><td>ملف لكل شاشة: <code>Login</code>، <code>Register</code>، <code>Dashboard</code>، <code>ChatArea</code>، <code>Progress</code>، <code>Nutrition</code>، <code>MyPlans</code>، <code>Achievements</code>، <code>Profile</code>، <code>Settings</code>، <code>AdminPanel</code>، <code>Charts</code>...</td></tr>
+</table>
+<h2>4.2 كيف تحصل الصفحة على بياناتها</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  A[المستخدم يفتح صفحة التقدم] --> B[مكوّن Progress.jsx]
+  B --> C[api.js يرسل طلب<br/>GET progress + التوكن]
+  C --> D[البوابة ← profile-service]
+  D --> E[JSON فيه الأوزان والتمارين]
+  E --> F[React يرسم الرسوم البيانية]
+</div><div class="cap">شكل 4.1: من الضغطة إلى الرسم البياني</div></div>
+<h2>4.3 أفكار أساسية</h2>
+<ul>
+<li><b>المكوّن (Component)</b>: دالة ترجع جزءًا من الصفحة، مثل <code>WeeklyReportCard</code>.</li>
+<li><b>الحالة (State)</b>: بيانات يتذكرها المكوّن (مثل رسائل المحادثة). عندما تتغير يعيد React الرسم.</li>
+<li><b>الوسيط (Proxy)</b>: أثناء التطوير، Vite يحوّل كل طلب <code>/api</code> إلى البوابة على المنفذ 8080. وفي النشر على Railway يقوم <b>nginx</b> بنفس المهمة.</li>
+<li><b>ثنائي اللغة + RTL</b>: عند التحويل للعربية يتحول التصميم من اليمين إلى اليسار.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"The frontend is a React single-page application built with Vite. Each screen is a component, and all backend calls go through one file, api.js, which attaches the JWT token. It supports English and Arabic with right-to-left layout."</span></div>
+
+<!-- ============ 5 ============ -->
+<h1 class="chapter">5. الواجهة الخلفية: Java و Spring Boot</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>Java</b> لغة برمجة. <b>Spring Boot</b> مجموعة أدوات جاهزة تسمح ببناء خادم ويب بـ Java بسرعة: تكتبين أصنافًا (classes) صغيرة و Spring يربطها ببعضها.</div>
+<h2>5.1 الطبقات داخل كل خدمة</h2>
+<p>كل خدمة في GymAI منظمة بنفس الطريقة، مثل طوابق المبنى:</p>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  R[طلب HTTP] --> C[Controller<br/>يستقبل الطلب ويتحقق من المدخلات]
+  C --> S[Service<br/>قواعد العمل والمنطق]
+  S --> Rp[Repository<br/>يتعامل مع قاعدة البيانات]
+  Rp --> DB[(جدول في قاعدة البيانات)]
+  S --> X[Clients<br/>يتصل بخدمات أخرى]
+</div><div class="cap">شكل 5.1: Controller ← Service ← Repository</div></div>
+<table>
+<tr><th>الطبقة</th><th>ملف كمثال (user-service)</th><th>ماذا تفعل</th></tr>
+<tr><td class="en">Controller</td><td><code>AuthController.java</code></td><td>تعرّف العناوين مثل <code>POST /api/v1/auth/register</code>.</td></tr>
+<tr><td class="en">DTO</td><td><code>AuthDtos.java</code></td><td>"كائن نقل البيانات": شكل الـ JSON الداخل والخارج مع التحقق (مثل: كلمة المرور 8 أحرف على الأقل).</td></tr>
+<tr><td class="en">Service</td><td><code>UserService.java</code></td><td>القواعد: "اسم المستخدم يجب أن يكون فريدًا"، "شفّر كلمة المرور"، "أنشئ توكن".</td></tr>
+<tr><td class="en">Repository</td><td><code>UserRepository.java</code></td><td>يقرأ ويكتب في قاعدة البيانات دون كتابة SQL يدويًا.</td></tr>
+<tr><td class="en">Entity / Model</td><td><code>User.java</code></td><td>صنف Java يقابل جدولًا في قاعدة البيانات (<code>users</code>).</td></tr>
+<tr><td class="en">Config</td><td><code>application.yml</code>، <code>SecurityConfig.java</code></td><td>الإعدادات: المنفذ، عنوان قاعدة البيانات، قواعد الأمان.</td></tr>
+<tr><td class="en">Exception handler</td><td><code>GlobalExceptionHandler.java</code></td><td>يحوّل الأخطاء إلى JSON واضح مثل <code>{"status":"error","message":"Username already in use."}</code>.</td></tr>
+</table>
+<h2>5.2 كلمات مهمة أخرى</h2>
+<ul>
+<li><b>Maven / pom.xml</b>: قائمة المكتبات التي تحتاجها الخدمة، والأداة التي تبني ملف <code>.jar</code>.</li>
+<li><b>JAR</b>: ملف واحد يحتوي الخدمة كاملة، يُشغَّل بالأمر <code>java -jar app.jar</code>.</li>
+<li><b>JPA / Hibernate</b>: مكتبة تحوّل أصناف Java إلى جداول في قاعدة البيانات تلقائيًا.</li>
+<li><b>متغيرات البيئة (Environment variables)</b>: إعدادات تُعطى من الخارج مثل <code>DB_HOST</code> أو <code>GEMINI_API_KEY</code>، حتى يعمل نفس الكود على الجهاز وعلى Railway.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"Each service follows a layered architecture: controllers handle HTTP and validation, services contain the business logic, and repositories use Spring Data JPA to access PostgreSQL. Configuration comes from environment variables, so the same image runs locally and in the cloud."</span></div>
+
+<!-- ============ 6 ============ -->
+<h1 class="chapter">6. الخدمات المصغّرة وبوابة API</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>بدلًا من برنامج واحد ضخم (<b>Monolith</b>)، قُسّم GymAI إلى <b>7 برامج صغيرة (Microservices)</b>. لكل واحد مهمة واحدة وبياناته الخاصة، ويتواصلون عبر HTTP. وخدمة خاصة اسمها <b>بوابة API</b> هي الباب الوحيد من الخارج.</div>
+<h2>6.1 لماذا الخدمات المصغّرة؟</h2>
+<table><tr><th>الميزة</th><th>العيب (كوني صريحة في المناقشة)</th></tr>
+<tr><td>كل جزء يمكن تعديله ونشره وتوسيعه وحده.</td><td>أجزاء أكثر: التشغيل وتتبع الأخطاء أصعب.</td></tr>
+<tr><td>تعطل خدمة لا يوقف التطبيق كله (المحادثة تعمل حتى لو تعطلت الرسوم).</td><td>الاتصالات عبر الشبكة أبطأ من الاتصال داخل برنامج واحد.</td></tr>
+<tr><td>ملكية واضحة: كل خدمة تملك بياناتها.</td><td>البيانات موزعة، ونحتاج أحداثًا (events) للحفاظ على تناسقها.</td></tr></table>
+<h2>6.2 البنية المعمارية</h2>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  FE[الواجهة الأمامية React] -->|/api/v1 + JWT| GW[api-gateway :8080<br/>توجيه · فحص JWT · إلغاء التوكن · حد الطلبات]
+  GW --> US[user-service :8081]
+  GW --> PS[profile-service :8082]
+  GW --> CS[chat-service :8083]
+  GW --> FS[file-service :8085]
+  GW --> CH[charts-service :8086]
+  CS --> KS[knowledge-service :8084<br/>داخلية فقط]
+  CS --> PS
+  CS --> FS
+  FS --> KS
+  US --> P1[(Postgres user_db)]
+  PS --> P2[(Postgres profile_db)]
+  CS --> P3[(Postgres chat_db)]
+  FS --> P4[(Postgres file_db)]
+  FS --> M[(MinIO ملفات)]
+  KS --> Q[(Qdrant متجهات)]
+  KS --> N[(Neo4j رسم بياني)]
+  CS --> AI{{Gemini}}
+</div><div class="cap">شكل 6.1: الخدمات السبع، من يتصل بمن، ومن يملك أي بيانات (charts-service يقرأ الإحصائيات من خدمات user و profile و chat و file، و knowledge-service يستخدم Gemini أيضًا)</div></div>
+<h2>6.3 الخدمات السبع</h2>
+<table>
+<tr><th>الخدمة</th><th>المنفذ</th><th>وظيفتها بكلمات بسيطة</th><th>البيانات</th></tr>
+<tr><td class="en"><b>api-gateway</b></td><td>8080</td><td>الباب الأمامي. يوجّه كل طلب للخدمة الصحيحة، يرفض التوكن الخاطئ أو المنتهي أو بعد تسجيل الخروج، ويحدد عدد الطلبات لكل مستخدم (10 في الثانية، وأقل للمحادثة لأن كل رسالة تكلّف استدعاء ذكاء اصطناعي).</td><td>Redis</td></tr>
+<tr><td class="en"><b>user-service</b></td><td>8081</td><td>الحسابات: تسجيل، دخول، خروج، "من أنا". تصنع توكن الدخول. المشرف يدير المستخدمين هنا.</td><td class="en">Postgres user_db</td></tr>
+<tr><td class="en"><b>profile-service</b></td><td>8082</td><td>الملف الرياضي، التفضيلات، الملاحظات الصحية، سجل الوزن والتمارين، الوجبات، الإنجازات، الأوسمة، السجل التاريخي.</td><td class="en">Postgres profile_db</td></tr>
+<tr><td class="en"><b>chat-service</b></td><td>8083</td><td>المدرب نفسه. يدير كل محادثة مع Gemini، الذاكرة، المصادر، البحث في الويب، صور الوجبات، التقارير الأسبوعية، وتعليمات المدرب التي يعدّلها المشرف.</td><td class="en">Postgres chat_db, Redis</td></tr>
+<tr><td class="en"><b>knowledge-service</b></td><td>8084</td><td>المكتبة. تخزن أجزاء المستندات كمتجهات (Qdrant) والحقائق كرسم بياني (Neo4j) وذكريات المستخدم طويلة المدى. تجد السياق المناسب للسؤال. داخلية فقط.</td><td class="en">Qdrant, Neo4j</td></tr>
+<tr><td class="en"><b>file-service</b></td><td>8085</td><td>الرفع (قراءة PDF، تقطيعه، إرساله لـ knowledge-service) وإنشاء ملفات PDF (خطط التمارين). تحفظ الملفات في MinIO.</td><td class="en">Postgres file_db, MinIO</td></tr>
+<tr><td class="en"><b>charts-service</b></td><td>8086</td><td>لوحات المعلومات. ليس لها قاعدة بيانات: تسأل الخدمات الأخرى عن الإحصائيات، تجمعها، وتحفظها مؤقتًا في Redis.</td><td>Redis (تخزين مؤقت)</td></tr>
+</table>
+<div class="box warn"><b class="lbl">⚠️ قاعدة أساسية: قاعدة بيانات لكل خدمة</b>لا تقرأ أي خدمة قاعدة بيانات خدمة أخرى. إذا احتاجت chat-service الملف الشخصي، فهي <b>تسأل</b> profile-service عبر HTTP. هذا يحافظ على استقلال الخدمات.</div>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"We use a microservice architecture with database-per-service. Only the API gateway is exposed; it routes requests, validates JWTs, checks revoked tokens in Redis and applies per-user rate limits. Services communicate synchronously over REST and asynchronously through Redis events."</span></div>
+
+<!-- ============ 7 ============ -->
+<h1 class="chapter">7. الأمان: الحسابات وكلمات المرور والتوكن</h1>
+<h2>7.1 كلمات المرور لا تُحفظ أبدًا</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>قاعدة البيانات لا تحفظ كلمة مرورك الحقيقية أبدًا، بل تحفظ <b>Hash</b>: نسخة مخلوطة ناتجة عن دالة باتجاه واحد (BCrypt). عند الدخول تُخلط الكلمة المكتوبة مرة أخرى ونقارن النتيجتين.</div>
+<h2>7.2 الـ JWT: تذكرة الدخول</h2>
+<p>بعد الدخول تعطي user-service المتصفح <b>JWT</b> (JSON Web Token): تذكرة فيها رقم المستخدم ودوره (مستخدم/مشرف) ووقت انتهائها. وهي <b>موقّعة</b> بمفتاح خاص باستخدام <b>RS256</b>، فلا أحد يستطيع تزويرها أو تعديلها.</p>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as المتصفح
+  participant G as البوابة
+  participant U as user-service
+  participant P as profile-service
+  B->>G: POST /auth/login (اسم المستخدم وكلمة المرور)
+  G->>U: تمرير الطلب
+  U->>U: فحص BCrypt ثم توقيع JWT بالمفتاح الخاص
+  U-->>B: access_token
+  B->>G: GET /profile/me مع التوكن
+  G->>G: فحص التوقيع بالمفتاح العام (JWKS)<br/>هل التوكن ملغى في Redis؟ هل الحد مسموح؟
+  G->>P: تمرير الطلب
+  P->>P: فحص التوكن مرة أخرى وقراءة رقم المستخدم
+  P-->>B: بيانات الملف الشخصي
+</div><div class="cap">شكل 7.1: تسجيل الدخول ثم طلب موثّق</div></div>
+<h2>7.3 كلمات يجب معرفتها</h2>
+<ul>
+<li><b>المفتاح الخاص والعام (RS256)</b>: user-service توقّع بالمفتاح <i>الخاص</i> (سري). والباقون يتحققون بالمفتاح <i>العام</i> المنشور على <code>/.well-known/jwks.json</code> (<b>JWKS</b>). لذلك تستطيع الخدمات الأخرى التحقق دون معرفة السر.</li>
+<li><b>الإلغاء (Revocation)</b>: عند تسجيل الخروج يُضاف التوكن إلى قائمة "محظورة" في Redis، فيتوقف عن العمل فورًا.</li>
+<li><b>الأدوار (Roles)</b>: <code>USER</code> أو <code>ADMIN</code>. عناوين المشرف تتطلب <code>ADMIN</code>.</li>
+<li><b>تحديد عدد الطلبات (Rate limiting)</b>: حد أقصى للطلبات في الثانية لكل مستخدم (محفوظ في Redis) لمنع الإساءة وحماية ميزانية الذكاء الاصطناعي.</li>
+<li><b>الدفاع المتعدد (Defence in depth)</b>: البوابة تفحص التوكن، وكل خدمة تفحصه مرة أخرى.</li>
+<li><b>CORS</b>: قاعدة في المتصفح تحدد أي المواقع يُسمح لها باستدعاء API. على Railway الواجهة تستدعي <code>/api</code> على نفس النطاق عبر nginx، فلا نحتاج CORS.</li>
+<li><b>المشرف الأولي (Seed admin)</b>: حساب مشرف يُنشأ تلقائيًا أول مرة تعمل فيها user-service.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"Passwords are hashed with BCrypt. On login, user-service issues an RS256-signed JWT and publishes its public key as a JWKS endpoint, so every service verifies tokens independently. Logout revokes the token in Redis, and the gateway enforces rate limits per user."</span></div>
+
+<!-- ============ 8 ============ -->
+<h1 class="chapter">8. أين تُحفظ البيانات (5 قواعد بيانات)</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>البيانات المختلفة تحتاج تخزينًا مختلفًا، مثل المطبخ الذي فيه ثلاجة وفريزر ورف للبهارات. GymAI يستخدم خمسة.</div>
+<table>
+<tr><th>التخزين</th><th>النوع</th><th>ممتاز في</th><th>استخدامه في GymAI</th></tr>
+<tr><td class="en"><b>PostgreSQL</b></td><td>علائقية (جداول و SQL)</td><td>البيانات المنظمة ذات القواعد</td><td>المستخدمون، الملفات الشخصية، الأوزان، التمارين، الوجبات، المحادثات، سجلات الملفات. 4 قواعد منفصلة: <code>user_db</code>، <code>profile_db</code>، <code>chat_db</code>، <code>file_db</code>.</td></tr>
+<tr><td class="en"><b>Redis</b></td><td>في الذاكرة (مفتاح-قيمة)</td><td>سريع جدًا، بيانات مؤقتة، رسائل</td><td>حدود الطلبات، التوكنات الملغاة، آخر رسائل المحادثة، تخزين مؤقت للوحات، و<b>الأحداث</b> (pub/sub) مثل "تم حذف مستخدم".</td></tr>
+<tr><td class="en"><b>Qdrant</b></td><td>قاعدة متجهات</td><td>إيجاد نصوص متشابهة في <i>المعنى</i></td><td>أجزاء المستندات المرفوعة والذكريات طويلة المدى كـ embeddings.</td></tr>
+<tr><td class="en"><b>Neo4j</b></td><td>قاعدة رسم بياني (Graph)</td><td>العلاقات بين الأشياء</td><td>حقائق مثل <code>(Squat) -[TARGETS]-&gt; (Quadriceps)</code> مستخرجة من المستندات (GraphRAG).</td></tr>
+<tr><td class="en"><b>MinIO</b></td><td>تخزين كائنات (متوافق مع S3)</td><td>حفظ ملفات كاملة</td><td>ملفات PDF المرفوعة والخطط والتقارير المنشأة.</td></tr>
+</table>
+<h2>8.1 مثال على جدول (PostgreSQL)</h2>
+<pre>users
+| id | username  | email                | password_hash | role  |
+|  4 | salwaOmer | salwa...@gmail.com   | $2a$10$...    | USER  |</pre>
+<h2>8.2 الأحداث عبر Redis (pub/sub)</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  A[المشرف يحذف مستخدمًا] --> U[user-service]
+  U -->|ينشر حدث user-deleted| R[(Redis)]
+  R --> P[profile-service<br/>يحذف الملف والسجلات]
+  R --> C[chat-service<br/>يحذف المحادثات]
+  R --> F[file-service<br/>يحذف الملفات]
+  R --> K[knowledge-service<br/>يحذف المتجهات والذكريات]
+</div><div class="cap">شكل 8.1: حدث واحد، وأربع خدمات تنظف بياناتها</div></div>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"We use polyglot persistence: PostgreSQL for relational data, Redis for caching, rate limits and pub/sub events, Qdrant for vector search, Neo4j for the knowledge graph, and MinIO for file storage."</span></div>
+
+<!-- ============ 9 ============ -->
+<h1 class="chapter">9. جزء الذكاء الاصطناعي</h1>
+<h2>9.1 ما هو النموذج اللغوي LLM؟</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>LLM</b> (نموذج لغوي كبير) هو ذكاء اصطناعي قرأ كمية ضخمة من النصوص ويتوقع إجابات جيدة كلمة بكلمة. GymAI يستخدم <b>Google Gemini</b> عبر مكتبة <b>Spring AI</b>، ويحتاج مفتاح API (<code>GEMINI_API_KEY</code>).</div>
+<ul>
+<li><b>Prompt</b>: النص الذي نرسله للنموذج.</li>
+<li><b>System prompt</b>: تعليمات مخفية تحدد شخصية المدرب وقواعده ("أنت مدرب آمن وودود، احترم الإصابات..."). المشرف يستطيع تعديلها مع حفظ الإصدارات.</li>
+<li><b>الهلوسة (Hallucination)</b>: عندما يخترع النموذج معلومات. الـ RAG والمصادر تقللها.</li>
+</ul>
+<h2>9.2 الـ RAG: التوليد المعزز بالاسترجاع</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>قبل الإجابة، المدرب <b>يبحث أولًا</b> عن الصفحات المناسبة في مستندات موثوقة، ثم يعطيها لـ Gemini ويقول له "أجب منها واذكر المصدر". مثل امتحان الكتاب المفتوح.</div>
+<p><b>Embedding</b> = تحويل النص إلى قائمة أرقام تمثل معناه. النصوص المتشابهة في المعنى تحصل على أرقام متقاربة، فنستطيع البحث بالمعنى وليس بالكلمات الحرفية.</p>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  subgraph Indexing[المرحلة أ: عند رفع ملف PDF]
+    U[PDF] --> E[استخراج النص] --> CH[تقطيعه لأجزاء] --> EM[Embeddings] --> Q[(Qdrant)]
+    CH --> T[استخراج ثلاثيات] --> N[(Neo4j)]
+  end
+  subgraph Answering[المرحلة ب: عند طرح سؤال]
+    QU[السؤال] --> QE[تحويل السؤال لـ embedding] --> S[بحث في Qdrant<br/>هجين: dense + sparse]
+    QU --> G[بحث في رسم Neo4j]
+    QU --> M[ذكريات المستخدم]
+    S & G & M --> CTX[سياق مع مصادره]
+    CTX --> LLM{{Gemini}} --> A[إجابة مع مصادر 1 و 2]
+  end
+</div><div class="cap">شكل 9.1: للـ RAG مرحلتان: الفهرسة والإجابة</div></div>
+<ul>
+<li><b>البحث الهجين (Hybrid search)</b>: المتجهات <i>الكثيفة dense</i> تجد المعنى ("تمرين أرجل" ≈ "سكوات")، والبحث <i>المتناثر sparse</i> يجد الكلمات الحرفية. الجمع بينهما أفضل.</li>
+<li><b>GraphRAG</b>: Gemini يستخرج الحقائق كثلاثيات (شيء، علاقة، شيء) مثل <code>Squat ← TARGETS ← Quadriceps</code> وتُحفظ في Neo4j. الرسم البياني يجيب عن "ما المرتبط بماذا".</li>
+<li><b>المصادر (Citations)</b>: الإجابة تعرض [1] و [2] تشير إلى المستند أو صفحة الويب المستخدمة.</li>
+</ul>
+<h2>9.3 الذاكرة</h2>
+<table><tr><th>النوع</th><th>المكان</th><th>المحتوى</th></tr>
+<tr><td>قصيرة المدى</td><td>Redis (+ Postgres)</td><td>آخر رسائل المحادثة الحالية حتى يستمر الحديث بشكل طبيعي.</td></tr>
+<tr><td>طويلة المدى</td><td>knowledge-service (Qdrant)</td><td>كل 4 رسائل تُستخرج حقائق دائمة ("إصابة في الركبة"، "يتمرن في البيت") وتُتذكّر في <b>كل</b> المحادثات القادمة.</td></tr>
+<tr><td>لقطة بيانات المستخدم</td><td>تخزين مؤقت في Redis</td><td>الملف، الملاحظات الصحية، التمارين والوجبات الأخيرة، الخطط، آخر تقرير أسبوعي. تُرسل مع كل رسالة وتُحدّث كل 4 رسائل.</td></tr></table>
+<h2>9.4 الأدوات (Function calling)</h2>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b>المدرب لا يتكلم فقط، بل <b>ينفّذ أشياء</b>. Gemini يستطيع أن يقرر استدعاء "أداة" وهي دالة Java، و chat-service تنفذها نيابة عن المستخدم.</div>
+<ul><li>تحديث الملف الشخصي · تسجيل وزن · تسجيل تمرين (profile-service)</li><li>إنشاء خطة PDF (file-service)</li><li>البحث في الويب (Google Search من Gemini، و DuckDuckGo كبديل)</li></ul>
+<p>مثال: المستخدم يكتب "وزني اليوم 67.5 كغ". Gemini يستدعي أداة <i>تسجيل الوزن</i>، فيظهر الوزن في رسم التقدم، ويرد المدرب "تم التسجيل!".</p>
+<h2>9.5 ميزات ذكاء أخرى</h2>
+<ul>
+<li><b>صورة الوجبة (رؤية حاسوبية)</b>: Gemini ينظر لصورة الطعام ويقدّر السعرات والبروتين والكربوهيدرات والدهون.</li>
+<li><b>التقرير الأسبوعي</b>: Gemini يلخص بيانات الأسبوع، ويُحفظ PDF في صفحة الخطط.</li>
+<li><b>البديل الآمن (Fallback)</b>: إذا تعطل الذكاء الاصطناعي أو خدمة أخرى، يحصل المستخدم على رسالة لطيفة وتُحفظ رسالته.</li>
+</ul>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"The coach uses retrieval-augmented generation: uploaded PDFs are chunked, embedded into Qdrant for hybrid dense and sparse search, and turned into knowledge-graph triples in Neo4j. At question time we merge vector results, graph facts and the user's long-term memories, and Gemini answers with citations. The model can also call tools to log data or generate PDF plans."</span></div>
+
+<!-- ============ 10 ============ -->
+<h1 class="chapter">10. كل ميزة، صفحة بصفحة</h1>
+<table>
+<tr><th>الصفحة</th><th>ما يراه المستخدم</th><th>ماذا يحدث خلف الكواليس</th></tr>
+<tr><td>التسجيل / الدخول</td><td>إنشاء حساب (اسم مستخدم، بريد، كلمة مرور 8 أحرف على الأقل). الدخول يكون <b>باسم المستخدم</b>.</td><td>user-service تعيد JWT. يمكن لعدة حسابات أن تستخدم نفس البريد، لكن اسم المستخدم فريد.</td></tr>
+<tr><td>الملف الشخصي</td><td>العمر، الجنس، الطول، الوزن، الهدف (بناء عضل، خسارة دهون، تحمّل، لياقة عامة)، المستوى، BMI، ملاحظات صحية، السجل، تصدير JSON/PDF.</td><td>profile-service. الجنس يحدد الثيم الافتراضي أيضًا.</td></tr>
+<tr><td>لوحة المعلومات</td><td>بطاقات ملخص ورسوم.</td><td>charts-service تجمع الإحصائيات من الخدمات وتخزنها مؤقتًا في Redis.</td></tr>
+<tr><td>المحادثة (المدرب)</td><td>محادثات، مصادر، روابط الملفات المنشأة، بالعربي أو الإنجليزي.</td><td>chat-service + knowledge-service + Gemini (الفصل 9).</td></tr>
+<tr><td>التقدم</td><td>الأوزان والتمارين، رسوم، تقدير 1RM، احتفال بالأرقام القياسية.</td><td>عناوين التقدم في profile-service.</td></tr>
+<tr><td>التغذية</td><td>سجل الوجبات بالسعرات والعناصر الغذائية؛ تسجيل من صورة.</td><td>profile-service؛ تحليل الصورة في chat-service (رؤية Gemini).</td></tr>
+<tr><td>الخطط</td><td>كل ملفات PDF المرفوعة والمنشأة؛ معاينة وتنزيل.</td><td>file-service + MinIO.</td></tr>
+<tr><td>الإنجازات</td><td>سلاسل أيام التمرين والوجبات، والأوسمة.</td><td>profile-service؛ قواعد الأوسمة يحددها المشرف دون برمجة.</td></tr>
+<tr><td>التقرير الأسبوعي</td><td>بطاقة ملخص ذكي + PDF.</td><td>chat-service + file-service.</td></tr>
+<tr><td>الإعدادات</td><td>اللغة، الوحدات، أسلوب المدرب، تفضيلات التمرين، الثيم، فاتح/داكن، لون مميز، حجم الخط، الحساب.</td><td>تفضيلات profile-service + ملف <code>prefs.jsx</code>.</td></tr>
+<tr><td>بوابة المشرف</td><td>لوحات عامة، المستخدمون، محرر تعليمات المدرب مع الإصدارات، قاعدة معرفة مشتركة، مصمم الأوسمة.</td><td>عناوين المشرف (دور <code>ADMIN</code>) في عدة خدمات.</td></tr>
+</table>
+<div class="box tip"><b class="lbl">💡 تدريب</b>افتحي موقعك المنشور، سجلي دخولك، وتنقلي بين كل الصفحات أثناء قراءة هذا الجدول. قولي بصوت عالٍ أي خدمة تجيب على كل صفحة.</div>
+
+<!-- ============ 11 ============ -->
+<h1 class="chapter">11. أهم 5 مسارات عمل خطوة بخطوة</h1>
+<h2>11.1 إرسال رسالة للمدرب (أهم مسار!)</h2>
+<div class="diagram"><div class="mermaid">
+sequenceDiagram
+  participant B as المتصفح
+  participant G as البوابة
+  participant C as chat-service
+  participant R as Redis
+  participant P as profile-service
+  participant K as knowledge-service
+  participant AI as Gemini
+  B->>G: POST /chat/send (الرسالة)
+  G->>C: تمرير (التوكن والحد سليمان)
+  C->>R: جلب آخر الرسائل
+  C->>P: جلب الملف الشخصي
+  C->>K: استرجاع: مستندات + رسم بياني + ذكريات
+  C->>AI: التعليمات + بيانات المستخدم + السياق + السجل
+  AI-->>C: الإجابة (وربما أدوات: تسجيل تمرين، إنشاء PDF)
+  C->>R: تحديث النافذة (والحفظ في Postgres)
+  C-->>B: الرد + المصادر + روابط الملفات
+  Note over C: كل 4 رسائل: استخراج ذكريات طويلة المدى
+</div><div class="cap">شكل 11.1: مسار المحادثة</div></div>
+<ol><li>جلب آخر المحادثة (من Redis، أو Postgres إن لم تكن محفوظة مؤقتًا).</li><li>جلب الملف الشخصي من profile-service.</li><li>استرجاع السياق من knowledge-service.</li><li>استدعاء Gemini بكل شيء؛ وقد يستدعي Gemini أدوات.</li><li>حفظ الرسالة والرد، وإرجاع الرد.</li><li>كل 4 رسائل تُحفظ ذكريات طويلة المدى في الخلفية.</li></ol>
+<h2>11.2 رفع مستند</h2>
+<div class="diagram"><div class="mermaid">
+flowchart LR
+  B[المتصفح يرفع PDF] --> F[file-service]
+  F --> M[(MinIO: حفظ الملف)]
+  F --> X[استخراج النص وتقطيعه]
+  X --> K[knowledge-service]
+  K --> Q[(Qdrant embeddings)]
+  K --> N[(Neo4j ثلاثيات)]
+</div></div>
+<h2>11.3 تسجيل الدخول</h2><p>انظري الشكل 7.1.</p>
+<h2>11.4 لوحة المعلومات</h2><p>charts-service ← تطلب الإحصائيات من خدمات user و profile و chat و file ← تجمعها ← تحفظها مؤقتًا في Redis ← ترجعها للمتصفح.</p>
+<h2>11.5 حذف مستخدم</h2><p>انظري الشكل 8.1: حدث واحد في Redis، وكل خدمة تنظف بياناتها.</p>
+
+<!-- ============ 12 ============ -->
+<h1 class="chapter">12. Docker: تشغيل المشروع كاملًا على جهاز واحد</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>Docker</b> يضع البرنامج وكل ما يحتاجه داخل صندوق مغلق اسمه <b>حاوية (Container)</b>، فيعمل بنفس الطريقة على أي جهاز. <b>الصورة (Image)</b> هي الوصفة أو الصندوق المجمّد، والحاوية نسخة شغّالة منه. <b>Dockerfile</b> هو ملف الوصفة. و<b>Docker Compose</b> يشغّل عدة حاويات معًا من ملف واحد.</div>
+<h2>12.1 ملف Dockerfile لخدمة (مرحلتان)</h2>
+<pre>FROM maven:3.9-eclipse-temurin-21 AS build   # stage 1: Java + Maven
+COPY pom.xml . ; COPY src ./src
+RUN mvn package -DskipTests                  # build app.jar
+
+FROM eclipse-temurin:21-jre-alpine            # stage 2: small, Java only
+COPY --from=build /app/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]       # start the service</pre>
+<p>المرحلتان تجعلان الصورة النهائية صغيرة لأن أدوات البناء تُرمى.</p>
+<h2>12.2 ملف docker-compose.yml (في مجلد <code>infra/</code>)</h2>
+<p>يعرّف 12 حاوية: postgres و redis و qdrant و neo4j و minio والخدمات السبع، مع متغيرات البيئة، والمجلدات الدائمة (volumes)، وترتيب التشغيل (<code>depends_on</code>). البوابة فقط مكشوفة للجهاز.</p>
+<h2>12.3 التشغيل على الجهاز</h2>
+<pre>cp infra/.env.example infra/.env      # put GEMINI_API_KEY inside
+cd infra
+docker compose up -d --build          # build and start the backend
+cd ../frontend
+npm install                           # first time only
+npm run dev                           # open http://localhost:5173</pre>
+<div class="box warn"><b class="lbl">⚠️ انتبهي</b>البناء الأول يأخذ عدة دقائق. وقد تعيد <code>knowledge-service</code> التشغيل عدة مرات حتى يجهز Qdrant، وهذا طبيعي. الـ <b>volume</b> يحافظ على البيانات عند إعادة بناء الحاويات.</div>
+
+<!-- ============ 13 ============ -->
+<h1 class="chapter">13. Git و GitHub</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>Git</b> يحفظ تاريخ الكود مثل "نقاط الحفظ" في الألعاب. <b>GitHub</b> يحفظ هذا التاريخ على الإنترنت. و Railway يقرأ الكود من GitHub.</div>
+<table><tr><th>الكلمة</th><th>المعنى</th><th>الأمر</th></tr>
+<tr><td class="en">Repository (repo)</td><td>مجلد المشروع مع تاريخه</td><td><code>git clone URL</code></td></tr>
+<tr><td class="en">Commit</td><td>نقطة حفظ واحدة مع رسالة</td><td><code>git add . ; git commit -m "message"</code></td></tr>
+<tr><td class="en">Branch</td><td>خط عمل موازٍ؛ و <code>main</code> هو الرسمي</td><td><code>git checkout -b feature/x</code></td></tr>
+<tr><td class="en">Push / Pull</td><td>إرسال إلى / جلب من GitHub</td><td><code>git push origin main</code>، <code>git pull</code></td></tr>
+<tr><td class="en">Pull request (PR)</td><td>طلب دمج فرع في main مع مراجعة</td><td>على GitHub</td></tr>
+<tr><td class="en">.gitignore</td><td>ملفات لا تُحفظ أبدًا (الأسرار <code>.env</code> و <code>node_modules</code>)</td><td></td></tr></table>
+
+<!-- ============ 14 ============ -->
+<h1 class="chapter">14. النشر على Railway من الصفر</h1>
+<div class="box simple"><b class="lbl">🟢 بكلمات بسيطة</b><b>النشر (Deployment)</b> = وضع التطبيق على الإنترنت ليفتحه أي شخص برابط. <b>Railway</b> منصة سحابية تأخذ الكود من GitHub، تبني كل Dockerfile، تشغّل الحاويات، وتعطيك رابطًا عامًا. وكل Push إلى <code>main</code> يعيد النشر تلقائيًا (<b>CI/CD</b>).</div>
+<h2>14.1 ماذا نشرنا</h2>
+<div class="diagram"><div class="mermaid">
+flowchart TB
+  GH[مستودع GitHub، فرع main] -->|بناء تلقائي عند كل push| RW
+  subgraph RW[مشروع Railway: شبكة خاصة railway.internal]
+    FE[frontend<br/>nginx + React<br/>نطاق عام]
+    GW[api-gateway]
+    S[user · profile · chat · knowledge · file · charts]
+    DB[(Postgres · Redis)]
+    IMG[(qdrant · neo4j · minio<br/>صور Docker + volumes)]
+  end
+  Internet([🌍 المستخدمون]) -->|رابط up.railway.app| FE
+  FE -->|تحويل /api| GW --> S --> DB
+  S --> IMG
+</div><div class="cap">شكل 14.1: 13 خدمة على Railway، والواجهة فقط عامة</div></div>
+<h2>14.2 الملفات التي أضفناها للمشروع من أجل Railway</h2>
+<ul>
+<li><code>railway.json</code> في مجلد كل خدمة: "ابنِ هذا المجلد باستخدام Dockerfile الخاص به".</li>
+<li><code>frontend/Dockerfile</code>: المرحلة الأولى تبني React بـ Node، والثانية تقدّمه عبر <b>nginx</b>.</li>
+<li><code>frontend/nginx.conf.template</code>: يقدّم الصفحات ويحوّل <code>/api</code> إلى <code>API_GATEWAY_URL</code> (البوابة على الشبكة الخاصة).</li>
+<li>دعم كلمة مرور Redis (<code>REDIS_PASSWORD</code>) لأن Redis في Railway محمي بكلمة مرور.</li>
+<li><code>docs/RAILWAY.md</code>: دليل الإعداد.</li>
+</ul>
+<h2>14.3 الخطوات من الصفر</h2>
+<ol>
+<li><b>الدخول</b> إلى railway.com بحساب GitHub والسماح بالوصول للمستودع.</li>
+<li><b>مشروع جديد</b> (New project).</li>
+<li><b>إضافة قواعد البيانات</b>: Create ← Database ← PostgreSQL، ثم Redis.</li>
+<li><b>إضافة صور Docker</b>: <code>qdrant/qdrant:latest</code> و <code>neo4j:5-community</code> و <code>quay.io/minio/minio:latest</code>، تسميتها qdrant/neo4j/minio، وإضافة volumes (<code>/qdrant/storage</code> و <code>/data</code> و <code>/data</code>)، وأمر تشغيل MinIO: <code>minio server /data --console-address :9001</code>.</li>
+<li><b>إنشاء 4 قواعد</b> داخل Postgres (Console ← <code>psql</code>): <code>CREATE DATABASE user_db;</code> ومثلها لـ <code>profile_db</code> و <code>chat_db</code> و <code>file_db</code>.</li>
+<li><b>إضافة 8 خدمات من GitHub</b> مع ضبط <b>Root Directory</b> لكل واحدة: <code>backend/services/&lt;name&gt;</code> للخدمات السبع و <code>frontend</code> للواجهة. وتسمية كل خدمة بنفس اسم مجلدها تمامًا.</li>
+<li><b>Volume</b> لخدمة user-service على المسار <code>/app/keys</code> (يحفظ مفتاح توقيع JWT حتى لا يخرج المستخدمون بعد كل نشر).</li>
+<li><b>المتغيرات</b> (Raw Editor): عناوين Redis والخدمات لكل الخدمات الخلفية، ومتغيرات <code>DB_*</code> للخدمات الأربع التي لها قاعدة بيانات، ومفتاح Gemini، وبيانات Neo4j و MinIO، و <code>PORT=8080</code> للبوابة، و <code>API_GATEWAY_URL</code> للواجهة.</li>
+<li><b>Deploy</b> والانتظار حتى تصبح كل الخدمات خضراء (بناء Java يأخذ دقائق).</li>
+<li><b>Generate Domain</b> للواجهة فقط (منفذ 8080). افتحي الرابط وسجلي الدخول.</li>
+</ol>
+<h2>14.4 مشاكل واجهناها فعلًا (مادة ممتازة للمناقشة!)</h2>
+<table><tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr>
+<tr><td class="en">"Railpack failed to prepare the build"</td><td>الـ Root Directory كان فارغًا، فرأى Railway مجلدات فقط في جذر المستودع.</td><td>ضبط Root Directory على مجلد الخدمة (مثل <code>frontend</code>).</td></tr>
+<tr><td>توقف api-gateway: لا يمكن ربط <code>spring.data.redis.port</code></td><td>المرجع <code>${{Redis.REDISPORT}}</code> أعطى قيمة فارغة.</td><td>استخدام <code>REDIS_PORT=6379</code> والتأكد أن أسماء المراجع تطابق أسماء الخدمات تمامًا.</td></tr>
+<tr><td>"Username or email already in use" عند إنشاء حساب ثانٍ</td><td>عمود البريد كان فريدًا.</td><td>تعديل الكود: اسم المستخدم فقط فريد، وخطوة عند التشغيل تحذف القيد القديم من قاعدة البيانات.</td></tr></table>
+<div class="box oral"><b class="lbl">🎤 قولي هذا في المناقشة</b><span class="en">"We deployed on Railway. Each microservice is a Railway service built from its own Dockerfile using a root directory and a railway.json file. Services talk over Railway's private network using *.railway.internal hostnames. Only the frontend, served by nginx, has a public domain, and it proxies /api to the gateway. Every push to main triggers an automatic redeploy."</span></div>
+
+<!-- ============ 15 ============ -->
+<h1 class="chapter">15. التحضير للمناقشة</h1>
+<h2>15.1 مخطط العرض في 5 دقائق</h2>
+<ol>
+<li><b>المشكلة</b> (30 ثانية): المدرب الشخصي مكلف، وروبوتات المحادثة العامة لا تعرفك وتهلوس.</li>
+<li><b>الحل</b> (30 ثانية): GymAI مدرب ذكي شخصي بذاكرة ومصادر ومتابعة.</li>
+<li><b>عرض حي</b> (دقيقتان): دخول ← سؤال للمدرب مع مصدر ← "سجل وزني 67.5" ← رسم التقدم يتحدث ← إنشاء خطة PDF ← لوحة المعلومات ← التحويل للعربية.</li>
+<li><b>البنية</b> (دقيقة ونصف): الشكل 6.1 + شكل الـ RAG 9.1.</li>
+<li><b>النشر والخاتمة</b> (30 ثانية): Docker و Railway والعمل المستقبلي.</li>
+</ol>
+<h2>15.2 الأسئلة المتوقعة مع إجابات نموذجية</h2>
+<p>الإجابات بالإنجليزية لتقوليها كما هي، مع ملخص عربي.</p>
+<table>
+<tr><th style="width:32%">السؤال</th><th>الإجابة النموذجية</th></tr>
+<tr><td>لماذا خدمات مصغّرة وليس تطبيقًا واحدًا؟</td><td class="en">Each part can be developed, deployed and scaled independently, failures are isolated, and each service owns its data. The trade-off is more complexity, handled with Docker Compose and a gateway.<br><span dir="rtl">(استقلالية + عزل الأعطال، مقابل تعقيد أكبر)</span></td></tr>
+<tr><td>ماذا تفعل بوابة API؟</td><td class="en">Single entry point: routing, JWT validation, token revocation check in Redis, and per-user rate limiting.</td></tr>
+<tr><td>كيف يعمل تسجيل الدخول؟</td><td class="en">BCrypt checks the password; user-service issues an RS256 JWT; services verify it with the public key from the JWKS endpoint.</td></tr>
+<tr><td>كيف يعمل تسجيل الخروج إذا كان JWT بلا حالة؟</td><td class="en">We store revoked token IDs in Redis until they expire; the gateway rejects them.</td></tr>
+<tr><td>ما هو RAG ولماذا نستخدمه؟</td><td class="en">Retrieve relevant document chunks first, then generate the answer from them. It reduces hallucination and allows citations.</td></tr>
+<tr><td>ما هو الـ embedding؟</td><td class="en">A vector of numbers representing meaning; similar meaning gives close vectors, enabling semantic search in Qdrant.</td></tr>
+<tr><td>لماذا Qdrant و Neo4j معًا؟</td><td class="en">Qdrant finds similar text; Neo4j stores relationships (exercise targets muscle). Together they give richer context (GraphRAG).</td></tr>
+<tr><td>كيف يتذكر المدرب المستخدم؟</td><td class="en">Short-term window in Redis, plus long-term facts extracted every 4 messages and retrieved in every chat, plus a cached user data snapshot.</td></tr>
+<tr><td>ما هي الأدوات (function calling)؟</td><td class="en">Gemini can request Java functions (log weight, update profile, generate PDF, web search) which chat-service executes on behalf of the user.</td></tr>
+<tr><td>ماذا يحدث إذا تعطل Gemini؟</td><td class="en">Graceful fallback: the user gets a friendly message and the message is still saved.</td></tr>
+<tr><td>كيف تبقى البيانات متناسقة عند حذف مستخدم؟</td><td class="en">user-service publishes a Redis event; each service deletes its own data (event-driven).</td></tr>
+<tr><td>لماذا Redis؟</td><td class="en">In-memory and fast: caching, rate limits, revoked tokens, chat windows and pub/sub events.</td></tr>
+<tr><td>لماذا Docker؟</td><td class="en">Same environment everywhere; one command starts 12 containers; easy deployment.</td></tr>
+<tr><td>كيف نشرتم المشروع؟</td><td class="en">Railway: one service per Dockerfile, private networking, environment variables, only the frontend public, auto-deploy from GitHub main.</td></tr>
+<tr><td>كيف تحمون تكلفة الذكاء الاصطناعي؟</td><td class="en">Stricter rate limit on /chat/send, caching the user snapshot, and memory extraction only every 4 messages.</td></tr>
+<tr><td>القيود والعمل المستقبلي؟</td><td class="en">Gemini free-tier limits, no mobile app yet; future: wearables integration, automated tests in CI, Kubernetes scaling, monitoring.</td></tr>
+<tr><td>ما أصعب جزء؟</td><td class="en">Making many services work together (auth across services, retrieval, deployment configuration), e.g. debugging Railway variables and root directories.</td></tr>
+</table>
+<div class="box tip"><b class="lbl">💡 إذا لم تعرفي الإجابة</b>قولي بهدوء: <span class="en">"I'm not sure about that detail, but what I know is..."</span> واربطيها بشيء تعرفينه. لا تخترعي أبدًا؛ اللجنة تقدّر الصدق.</div>
+
+<!-- ============ 16 ============ -->
+<h1 class="chapter">16. خطة الدراسة لـ 46 يومًا</h1>
+<p>حوالي ساعتين يوميًا. كل يوم: اقرئي ← ارسمي ← اشرحي بصوت عالٍ ← شاهدي التطبيق أو الكود ← أجيبي الأسئلة. الأيام المعلّمة بـ 🔁 أيام مراجعة؛ يمكنك تعديل الخطة لكن لا تتركي أيام المراجعة.</p>
+<table>
+<tr><th style="width:17%">التاريخ</th><th style="width:30%">الموضوع</th><th>ماذا تفعلين</th></tr>
+<tr class="week"><td colspan="3">الأسبوع 1: الأساسيات</td></tr>
+<tr><td>الخميس 17 ديسمبر</td><td>الفصلان 1–2: الصورة الكاملة</td><td>اقرئي، افتحي الموقع وجرّبي كل صفحة، واحفظي تشبيه المطعم.</td></tr>
+<tr><td>الجمعة 18 ديسمبر</td><td>3.1–3.3: العميل والخادم، HTTP، JSON</td><td>اكتبي 5 أمثلة طلبات: الطريقة + العنوان + رمز الحالة.</td></tr>
+<tr><td>السبت 19 ديسمبر</td><td>3.4–3.6: API و REST والمنافذ</td><td>اكتبي منفذ كل خدمة من الذاكرة.</td></tr>
+<tr><td>الأحد 20 ديسمبر</td><td>جدول التقنيات</td><td>اشرحي كل تقنية بجملة واحدة بصوت عالٍ.</td></tr>
+<tr><td>الاثنين 21 ديسمبر</td><td>الفصل 4: الواجهة الأمامية</td><td>افتحي <code>frontend/src</code> وابحثي عن كل ملف في جدول 4.1.</td></tr>
+<tr><td>الثلاثاء 22 ديسمبر</td><td>المكوّنات، الحالة، الوسيط، RTL</td><td>حوّلي التطبيق للعربية؛ ارسمي الشكل 4.1.</td></tr>
+<tr><td>الأربعاء 23 ديسمبر</td><td>🔁 مراجعة الأسبوع 1</td><td>ارسمي الشكل 2.1 من الذاكرة؛ أجيبي: ما هو API؟ ما هو JSON؟</td></tr>
+<tr class="week"><td colspan="3">الأسبوع 2: الخلفية والبنية</td></tr>
+<tr><td>الخميس 24 ديسمبر</td><td>5.1: طبقات Spring Boot</td><td>افتحي <code>user-service</code> وابحثي عن controller و service و repository و entity.</td></tr>
+<tr><td>الجمعة 25 ديسمبر</td><td>5.2: Maven و JAR و JPA والمتغيرات</td><td>اقرئي ملف <code>application.yml</code> واحدًا وحددي متغيرات <code>${...}</code>.</td></tr>
+<tr><td>السبت 26 ديسمبر</td><td>6.1: لماذا الخدمات المصغّرة</td><td>اكتبي قائمتك الخاصة للمزايا والعيوب.</td></tr>
+<tr><td>الأحد 27 ديسمبر</td><td>6.2: مخطط البنية</td><td>ارسمي الشكل 6.1 ثلاث مرات حتى يصبح مثاليًا.</td></tr>
+<tr><td>الاثنين 28 ديسمبر</td><td>6.3: البوابة و user و profile</td><td>فقرة لكل خدمة بكلماتك.</td></tr>
+<tr><td>الثلاثاء 29 ديسمبر</td><td>6.3: chat و knowledge و file و charts</td><td>مثل الأمس.</td></tr>
+<tr><td>الأربعاء 30 ديسمبر</td><td>🔁 مراجعة الأسبوع 2</td><td>اشرحي البنية في دقيقتين وسجلي صوتك.</td></tr>
+<tr class="week"><td colspan="3">الأسبوع 3: الأمان والبيانات</td></tr>
+<tr><td>الخميس 31 ديسمبر</td><td>7.1–7.2: التشفير و JWT</td><td>ارسمي الشكل 7.1 (تسلسل الدخول).</td></tr>
+<tr><td>الجمعة 1 يناير</td><td>7.3: JWKS، الإلغاء، الأدوار، الحدود</td><td>يمكن أن يكون يوم راحة: قراءة خفيفة فقط.</td></tr>
+<tr><td>السبت 2 يناير</td><td>الفصل 8: PostgreSQL</td><td>اشرحي الجداول والصفوف والأعمدة؛ ولماذا 4 قواعد.</td></tr>
+<tr><td>الأحد 3 يناير</td><td>الفصل 8: Redis</td><td>عدّدي 5 أشياء يفعلها Redis في GymAI.</td></tr>
+<tr><td>الاثنين 4 يناير</td><td>الفصل 8: Qdrant و Neo4j و MinIO</td><td>تشبيه من الحياة لكل واحد.</td></tr>
+<tr><td>الثلاثاء 5 يناير</td><td>8.2: الأحداث</td><td>ارسمي الشكل 8.1؛ اشرحي "قاعدة بيانات لكل خدمة".</td></tr>
+<tr><td>الأربعاء 6 يناير</td><td>🔁 مراجعة الأسبوع 3</td><td>أجيبي أسئلة الأمان والبيانات في الفصل 15 بصوت عالٍ.</td></tr>
+<tr class="week"><td colspan="3">الأسبوع 4: الذكاء الاصطناعي</td></tr>
+<tr><td>الخميس 7 يناير</td><td>9.1: LLM و Prompt والهلوسة</td><td>اسألي المدرب 3 أسئلة ولاحظي كيف يستخدم بياناتك.</td></tr>
+<tr><td>الجمعة 8 يناير</td><td>9.2: RAG و embeddings</td><td>ارسمي الشكل 9.1؛ اشرحي تشبيه الكتاب المفتوح.</td></tr>
+<tr><td>السبت 9 يناير</td><td>9.2: البحث الهجين و GraphRAG</td><td>اكتبي 3 ثلاثيات عن التمارين.</td></tr>
+<tr><td>الأحد 10 يناير</td><td>9.3: الذاكرة</td><td>أخبري المدرب بمعلومة، افتحي محادثة جديدة، وتأكدي أنه تذكّرها.</td></tr>
+<tr><td>الاثنين 11 يناير</td><td>9.4–9.5: الأدوات، الصور، التقارير</td><td>اكتبي "سجل وزني 67 كغ" وشاهدي صفحة التقدم؛ سجلي وجبة بصورة.</td></tr>
+<tr><td>الثلاثاء 12 يناير</td><td>11.1: مسار المحادثة</td><td>ارسمي الشكل 11.1 من الذاكرة وقولي الخطوات الست.</td></tr>
+<tr><td>الأربعاء 13 يناير</td><td>🔁 مراجعة الأسبوع 4</td><td>أجيبي كل أسئلة الذكاء الاصطناعي في الفصل 15 دون النظر.</td></tr>
+<tr class="week"><td colspan="3">الأسبوع 5: الميزات و Docker والنشر</td></tr>
+<tr><td>الخميس 14 يناير</td><td>الفصل 10: الميزات صفحة بصفحة</td><td>تنقلي في كل صفحة وقولي أي خدمة تجيب عليها.</td></tr>
+<tr><td>الجمعة 15 يناير</td><td>11.2–11.5: باقي المسارات</td><td>ارفعي PDF في صفحة الخطط، اسألي المدرب عنه، وشاهدي المصدر.</td></tr>
+<tr><td>السبت 16 يناير</td><td>الفصل 12: Docker</td><td>اشرحي الفرق بين الصورة والحاوية؛ اقرئي Dockerfile سطرًا سطرًا.</td></tr>
+<tr><td>الأحد 17 يناير</td><td>الفصل 12: Compose والتشغيل المحلي</td><td>اقرئي <code>infra/docker-compose.yml</code> وجدي الحاويات الـ 12.</td></tr>
+<tr><td>الاثنين 18 يناير</td><td>الفصل 13: Git و GitHub</td><td>شاهدي تاريخ الـ commits على GitHub.</td></tr>
+<tr><td>الثلاثاء 19 يناير</td><td>14.1–14.3: النشر على Railway</td><td>افتحي Railway وطابقي كل مربع مع الشكل 14.1.</td></tr>
+<tr><td>الأربعاء 20 يناير</td><td>14.4 + 🔁 مراجعة الأسبوع 5</td><td>اشرحي المشاكل الثلاث وحلولها؛ ارسمي الشكل 14.1.</td></tr>
+<tr class="week"><td colspan="3">الأسبوع 6: التدرّب على العرض</td></tr>
+<tr><td>الخميس 21 يناير</td><td>15.1: مخطط العرض</td><td>اكتبي نصّك الخاص؛ جهزي الشرائح إن كانت مطلوبة.</td></tr>
+<tr><td>الجمعة 22 يناير</td><td>تدريب العرض الحي</td><td>نفذي العرض الحي 3 مرات وقيسي الوقت (حوالي دقيقتين).</td></tr>
+<tr><td>السبت 23 يناير</td><td>الأسئلة – الجزء 1</td><td>النصف الأول من جدول الأسئلة بصوت عالٍ.</td></tr>
+<tr><td>الأحد 24 يناير</td><td>الأسئلة – الجزء 2</td><td>النصف الثاني من جدول الأسئلة بصوت عالٍ.</td></tr>
+<tr><td>الاثنين 25 يناير</td><td>مناقشة تجريبية 1</td><td>صديقة أو أحد العائلة يسألك أسئلة عشوائية من الفصل 15.</td></tr>
+<tr><td>الثلاثاء 26 يناير</td><td>نقاط الضعف</td><td>أعيدي قراءة الفصول التي ترددتِ فيها.</td></tr>
+<tr><td>الأربعاء 27 يناير</td><td>القاموس (الفصل 17)</td><td>غطّي المعاني واشرحي كل كلمة.</td></tr>
+<tr class="week"><td colspan="3">الأيام الأخيرة</td></tr>
+<tr><td>الخميس 28 يناير</td><td>مناقشة تجريبية 2 (كاملة)</td><td>عرض + عرض حي + 10 أسئلة مع توقيت.</td></tr>
+<tr><td>الجمعة 29 يناير</td><td>مراجعة خفيفة</td><td>أعيدي رسم المخططات الأربعة الأساسية: 2.1 و 6.1 و 9.1 و 11.1.</td></tr>
+<tr><td>السبت 30 يناير</td><td>تحقق وراحة</td><td>تأكدي أن الموقع يعمل، وأن مفتاح Gemini فيه رصيد، والحاسوب مشحون. نامي مبكرًا!</td></tr>
+<tr class="exam"><td>الأحد 31 يناير</td><td>🎓 يوم المناقشة</td><td>تنفّسي. ابدئي بالصورة الكاملة. أنتِ تعرفين هذا المشروع.</td></tr>
+</table>
+<div class="box warn"><b class="lbl">⚠️ قبل يوم المناقشة</b>الخطة المجانية لـ Gemini تسمح بحوالي 20 طلبًا يوميًا فقط. لا تستهلكي الرصيد يوم المناقشة، واستخدمي إن أمكن مفتاحًا مفعّلًا فيه الدفع للعرض. وتأكدي من رصيد Railway أيضًا.</div>
+
+<!-- ============ 17 ============ -->
+<h1 class="chapter">17. قاموس المصطلحات</h1>
+<table>
+<tr><th style="width:26%">المصطلح</th><th>المعنى المبسط</th></tr>
+<tr><td class="en">API</td><td>قائمة الطلبات التي يقبلها الخادم.</td></tr>
+<tr><td class="en">API Gateway</td><td>الباب الأمامي الوحيد الذي يوجّه الطلبات للخدمات.</td></tr>
+<tr><td class="en">BCrypt / Hash</td><td>خلط كلمات المرور باتجاه واحد.</td></tr>
+<tr><td class="en">Cache</td><td>نسخة مؤقتة سريعة لتجنب عمل بطيء.</td></tr>
+<tr><td class="en">CI/CD</td><td>بناء ونشر تلقائي بعد كل push.</td></tr>
+<tr><td class="en">Chunk</td><td>جزء صغير من مستند.</td></tr>
+<tr><td class="en">Citation</td><td>إشارة مثل [1] توضح مصدر الإجابة.</td></tr>
+<tr><td class="en">Component</td><td>قطعة قابلة لإعادة الاستخدام من صفحة الويب.</td></tr>
+<tr><td class="en">Container / Image</td><td>صندوق مغلق شغّال / وصفة هذا الصندوق.</td></tr>
+<tr><td class="en">CORS</td><td>قاعدة في المتصفح تحدد أي المواقع تستدعي الـ API.</td></tr>
+<tr><td class="en">DTO</td><td>شكل البيانات الداخلة والخارجة من الـ API.</td></tr>
+<tr><td class="en">Embedding</td><td>أرقام تمثل معنى النص.</td></tr>
+<tr><td class="en">Endpoint</td><td>عنوان واحد + طريقة في الـ API.</td></tr>
+<tr><td class="en">Entity</td><td>صنف Java يقابل جدولًا في قاعدة البيانات.</td></tr>
+<tr><td class="en">Environment variable</td><td>إعداد يُعطى من خارج الكود.</td></tr>
+<tr><td class="en">Event / pub-sub</td><td>خدمة تعلن شيئًا، والباقون يستمعون ويتصرفون.</td></tr>
+<tr><td class="en">Fallback</td><td>سلوك بديل عند حدوث عطل.</td></tr>
+<tr><td class="en">GraphRAG</td><td>RAG يستخدم رسمًا بيانيًا للمعرفة أيضًا.</td></tr>
+<tr><td class="en">Hallucination</td><td>عندما يخترع الذكاء الاصطناعي معلومات.</td></tr>
+<tr><td class="en">JWT</td><td>تذكرة دخول موقّعة.</td></tr>
+<tr><td class="en">JWKS</td><td>المفاتيح العامة المنشورة للتحقق من JWT.</td></tr>
+<tr><td class="en">LLM</td><td>نموذج لغوي كبير مثل Gemini.</td></tr>
+<tr><td class="en">Microservice</td><td>خدمة صغيرة مستقلة لها مهمة واحدة.</td></tr>
+<tr><td class="en">Monolith</td><td>تطبيق واحد كبير يفعل كل شيء.</td></tr>
+<tr><td class="en">nginx</td><td>خادم ويب يقدّم الواجهة ويحوّل طلبات /api.</td></tr>
+<tr><td class="en">Port</td><td>رقم باب في الجهاز لخادم واحد.</td></tr>
+<tr><td class="en">Prompt / System prompt</td><td>النص المرسل للذكاء الاصطناعي / قواعده المخفية.</td></tr>
+<tr><td class="en">RAG</td><td>استرجاع المستندات أولًا ثم توليد الإجابة.</td></tr>
+<tr><td class="en">Rate limiting</td><td>حد أقصى للطلبات خلال وقت لكل مستخدم.</td></tr>
+<tr><td class="en">Repository</td><td>الطبقة التي تقرأ وتكتب في قاعدة البيانات.</td></tr>
+<tr><td class="en">REST</td><td>أسلوب API يستخدم العناوين وطرق HTTP.</td></tr>
+<tr><td class="en">Revocation</td><td>إلغاء التوكن قبل انتهائه (تسجيل الخروج).</td></tr>
+<tr><td class="en">Root Directory</td><td>المجلد الذي يبنيه Railway للخدمة.</td></tr>
+<tr><td class="en">RS256</td><td>توقيع بمفتاح خاص وتحقق بمفتاح عام.</td></tr>
+<tr><td class="en">RTL</td><td>اتجاه من اليمين لليسار (العربية).</td></tr>
+<tr><td class="en">Spring Boot</td><td>مجموعة أدوات Java لبناء الخوادم بسرعة.</td></tr>
+<tr><td class="en">Tool / Function calling</td><td>الذكاء الاصطناعي يطلب من التطبيق تنفيذ دالة.</td></tr>
+<tr><td class="en">Triple</td><td>حقيقة بصيغة (شيء، علاقة، شيء).</td></tr>
+<tr><td class="en">Vector database</td><td>قاعدة بيانات تبحث بالمعنى (Qdrant).</td></tr>
+<tr><td class="en">Volume</td><td>تخزين يبقى بعد إعادة تشغيل الحاويات.</td></tr>
+</table>
+<div class="box simple" style="margin-top:20px"><b class="lbl">🌟 كلمة أخيرة</b>هذا المشروع كبير، لكن خلف كل جزء فكرة بسيطة. ادرسي قليلًا كل يوم، ارسمي المخططات، واشرحي بصوت عالٍ. وبحلول 31 يناير ستحكين قصة GymAI بثقة. بالتوفيق! 💪</div>
+</body>
+</html>
