@@ -15,6 +15,6 @@ $order = if ($Action -eq 'stop') { $apps + $dbs } else { $dbs + $apps }
 foreach ($s in $order) {
     Write-Host "== $Action $s" -ForegroundColor Cyan
     if ($Action -eq 'stop') { railway down --service $s --yes }
-    else                    { railway redeploy --service $s --yes }
+    else                    { railway redeploy --service $s --from-source --yes }
     if ($LASTEXITCODE -ne 0) { Write-Host "   failed: $s (check the name)" -ForegroundColor Red }
 }
