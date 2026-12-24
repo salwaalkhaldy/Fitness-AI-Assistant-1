@@ -1,7 +1,6 @@
 package com.fitnessai.file.controller;
 
 import com.fitnessai.file.dto.ApiResponse;
-import com.fitnessai.file.dto.FileDtos.FileStats;
 import com.fitnessai.file.dto.FileDtos.FileView;
 import com.fitnessai.file.dto.FileDtos.GenerateRequest;
 import com.fitnessai.file.security.Caller;
@@ -90,17 +89,5 @@ public class FileController {
     public ApiResponse<Void> delete(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
         files.delete(Caller.from(jwt), id);
         return ApiResponse.ok("File deleted.", null);
-    }
-
-    @GetMapping("/admin/all")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<Map<String, List<FileView>>> all() {
-        return ApiResponse.ok(Map.of("files", files.all()));
-    }
-
-    @GetMapping("/admin/stats")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<FileStats> stats() {
-        return ApiResponse.ok(files.stats());
     }
 }

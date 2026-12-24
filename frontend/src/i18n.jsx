@@ -1,14 +1,12 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-
 // English / Arabic UI strings. Keys are grouped by screen; {name} placeholders are filled by t().
 // Arabic uses Western digits (ar-u-nu-latn) so numbers, weights and dates read the same in both.
 const STRINGS = {
     en: {
         'lang.switch': 'العربية',
         'lang.switchLabel': 'التبديل إلى العربية',
-
         'nav.overview': 'Overview', 'nav.coach': 'Coach', 'nav.plans': 'Plans', 'nav.progress': 'Progress',
-        'nav.profile': 'Profile', 'nav.admin': 'Admin', 'nav.main': 'Main',
+        'nav.profile': 'Profile', 'nav.main': 'Main',
         'nav.signedInAs': 'Signed in as {name}', 'nav.logout': 'Log out',
         'nav.settings': 'Settings',
         'set.title': 'Settings', 'set.lead': 'Choose how GymAI works for you.',
@@ -34,13 +32,11 @@ const STRINGS = {
         'set.delete': 'Delete account', 'set.deleteHelp': 'Permanently deletes your account, profile, progress, conversations and plans. This cannot be undone.',
         'set.deletePw': 'Enter your password to confirm', 'set.deleteBtn': 'Delete my account', 'set.deleting': 'Deleting…', 'set.deleteConfirm': 'Delete your account and all your data permanently?',
         'set.saving': 'Saving…',
-
         'goal.muscle_gain': 'Muscle gain', 'goal.fat_loss': 'Fat loss', 'goal.endurance': 'Endurance', 'goal.general_fitness': 'General fitness',
         'level.beginner': 'Beginner', 'level.intermediate': 'Intermediate', 'level.advanced': 'Advanced',
         'gender.male': 'Male', 'gender.female': 'Female', 'gender.other': 'Other',
         'bmi.underweight': 'Underweight', 'bmi.normal': 'Healthy weight', 'bmi.overweight': 'Overweight', 'bmi.obese': 'Obese',
         'unit.cm': 'cm', 'unit.kg': 'kg',
-
         'auth.loginHeadline': 'Train with a coach that remembers you.',
         'auth.loginTitle': 'Log in', 'auth.loginSub': 'Pick up where you left off.',
         'auth.username': 'Username', 'auth.password': 'Password', 'auth.email': 'Email',
@@ -52,7 +48,6 @@ const STRINGS = {
         'auth.haveAccount': 'Already have an account?', 'auth.loginLink': 'Log in',
         'auth.loginFailed': 'Username or password is incorrect.', 'auth.registerFailed': 'The account could not be created.',
         'common.offline': "Can't reach the server. Check your connection and try again.",
-
         'ov.welcomeName': 'Welcome back, {name}.', 'ov.welcome': 'Welcome back.',
         'ov.hero': '{goal}, {level}.', 'ov.facts': 'Your coach plans around {age} years{body}.', 'ov.bodyFacts': ', {h} and {w}',
         'ov.setGoal': 'Set your goal.', 'ov.setGoalFacts': 'Your coach needs your age, goal and fitness level before it can build plans for you.',
@@ -65,10 +60,8 @@ const STRINGS = {
         'ov.bestLift': 'Best {exercise}', 'ov.bestLiftNone': 'Best lift', 'ov.e1rm': 'Estimated one-rep max',
         'ov.workouts30': 'Workouts in 30 days', 'ov.openProgress': 'Open your full progress log',
         'ov.messagesPerDay': 'Messages per day', 'ov.missing': "Some numbers are missing because these services didn't respond: {list}.",
-
         'chart.inLast': '{total} in the last {days} days', 'chart.noData': 'No data yet.', 'chart.viewTable': 'View as table',
         'chart.day': 'Day', 'chart.count': 'Count', 'chart.date': 'Date', 'chart.value': 'Value',
-
         'chat.conversations': 'Conversations', 'chat.new': 'New conversation', 'chat.open': 'Open a conversation',
         'chat.loading': 'Loading conversations…', 'chat.loadError': "Conversations didn't load. Refresh the page to try again.",
         'chat.none': 'No conversations yet. Ask your coach something to start one.', 'chat.noMessages': 'No messages yet',
@@ -86,7 +79,6 @@ const STRINGS = {
         'chat.sendFailed': "The message wasn't sent. Try again.",
         'chat.offline': "Can't reach the server. Check your connection and send the message again.",
         'chat.noResponse': 'No response received.',
-
         'prof.title': 'Profile', 'prof.lead': 'Your coach uses this to set the training volume, weights and food targets in your plans.',
         'prof.loading': 'Loading your profile…', 'prof.goal': 'Goal', 'prof.level': 'Level', 'prof.fitnessLevel': 'Fitness level',
         'prof.age': 'Age', 'prof.height': 'Height', 'prof.weight': 'Weight', 'prof.gender': 'Gender',
@@ -97,12 +89,10 @@ const STRINGS = {
         'prof.savedIncomplete': 'Profile saved. Add your age, gender, goal and level to complete it.',
         'prof.loadError': "Your profile didn't load. Refresh to try again.",
         'prof.saveError': 'The profile was not saved. Check the values and try again.',
-
         'plans.title': 'Plans', 'plans.lead': 'Workout and nutrition plans your coach made for you. Your coach can also look them up when you ask about them in chat.',
         'plans.loading': 'Loading your plans…', 'plans.empty': 'No plans yet. Ask your coach for a workout or meal plan as a PDF and it will appear here.',
         'plans.made': 'Made {date}, {size} PDF', 'plans.preview': 'Preview', 'plans.opening': 'Opening…', 'plans.download': 'Download',
         'plans.close': 'Close preview', 'plans.loadError': "Your plans didn't load. Refresh to try again.",
-
         'prog.title': 'Progress', 'prog.lead': 'Log your weigh-ins and lifts. Your coach reads this log and adjusts your plans to it.',
         'prog.tip': 'You can also tell your coach "I benched 60 kg for 8" and it logs the set for you.',
         'prog.logWeighIn': 'Log a weigh-in', 'prog.logLift': 'Log a lift', 'prog.date': 'Date',
@@ -122,21 +112,7 @@ const STRINGS = {
         'prog.deleteError': 'The entry was not deleted. Try again.',
         'prog.setLine': '{weight} × {reps}', 'prog.setsLine': '{weight} × {reps}, {sets} sets', 'prog.bodyweightShort': 'Bodyweight',
         'prog.entryCol': 'Entry', 'prog.detailCol': 'Detail',
-
-        'adm.title': 'Admin', 'adm.refresh': 'Refresh', 'adm.lead': 'Platform activity, user status and roles. Figures update at most once a minute.',
-        'adm.users': 'Users', 'adm.admins': '{n} admins', 'adm.admin1': '1 admin', 'adm.active7': 'Active in 7 days', 'adm.profiles': 'Profiles',
-        'adm.avgAge': 'Average age {n}', 'adm.conversations': 'Conversations', 'adm.userMessages': 'User messages', 'adm.files': 'Files',
-        'adm.messagesPerDay': 'Messages per day', 'adm.signups': 'Sign-ups per day', 'adm.goals': 'Goals', 'adm.levels': 'Fitness levels', 'adm.genders': 'Gender',
         'status.active': 'Active', 'status.idle': 'Idle', 'status.new': 'New',
-        'adm.colUser': 'User', 'adm.colRole': 'Role', 'adm.colStatus': 'Status', 'adm.colProfile': 'Profile', 'adm.colChats': 'Chats',
-        'adm.colMessages': 'Messages', 'adm.colLastActive': 'Last active', 'adm.colJoined': 'Joined', 'adm.colActions': 'Actions',
-        'adm.roleAdmin': 'Admin', 'adm.roleUser': 'User', 'adm.incomplete': 'Incomplete',
-        'adm.makeUser': 'Make user', 'adm.makeAdmin': 'Make admin',
-        'adm.cantDemoteSelf': "You can't remove your own admin role", 'adm.cantDeleteSelf': "You can't delete yourself",
-        'adm.deleteUser': 'Delete {name}', 'adm.deleteConfirm': 'Delete user "{name}" and all their data? This cannot be undone.',
-        'adm.roleError': 'The role was not changed. Try again.', 'adm.deleteError': 'The user was not deleted. Try again.',
-        'adm.loadError': "Admin data didn't load. Use Refresh to try again.",
-        'adm.partial': "Some figures are missing because these services didn't respond: {list}.", 'adm.loading': 'Loading admin data…',
         'nav.nutrition': 'Nutrition',
         'app.help': 'Choose how GymAI looks on this device. Changes apply instantly.', 'app.reset': 'Reset appearance',
         'app.style': 'Theme style', 'app.styleAuto': 'Automatic', 'app.styleAutoHint': 'Follows your profile: {name}',
@@ -150,7 +126,6 @@ const STRINGS = {
         'app.preview': 'Preview', 'app.previewTitle': 'Leg day, week 6', 'app.previewBody': 'Back squat 4 × 6 at 82.5 kg. Rest 2–3 minutes between sets.',
         'app.previewBtn': 'Log this set', 'app.previewLink': 'See the full plan',
         'auth.perkPlans': 'Workout and meal plans built around your lifts', 'auth.perkPrs': 'Logs every set and celebrates your PRs', 'auth.perkMemory': 'Remembers your injuries, diet and goals',
-        'adm.tabBadges': 'Badges',
         'bdg.help': 'Create badges and the rule that earns them. Users get a badge automatically as soon as their logs meet the rule, including past activity.',
         'bdg.new': 'New badge', 'bdg.newTitle': 'New badge', 'bdg.editTitle': 'Edit badge', 'bdg.name': 'Name', 'bdg.nameAr': 'Name in Arabic (optional)',
         'bdg.desc': 'Description', 'bdg.descAr': 'Description in Arabic (optional)', 'bdg.rule': 'Rule', 'bdg.threshold': 'Target',
@@ -229,13 +204,6 @@ const STRINGS = {
         'wr.noData': 'Nothing was logged last week. Log workouts, weigh-ins or meals this week and your report will be ready next Monday.',
         'wr.dataOnly': 'Written from your numbers because the AI coach was unavailable. Try regenerating later.',
         'wr.download': 'Download PDF', 'wr.inPlans': 'Open in Plans', 'wr.regenerate': 'Regenerate', 'wr.error': "The report couldn't be prepared right now.",
-        'adm.portal': 'Admin portal', 'adm.tabs': 'Admin sections',
-        'adm.tabOverview': 'Overview', 'adm.tabUsers': 'Users', 'adm.tabPrompt': 'Coach prompt', 'adm.tabKnowledge': 'Knowledge base',
-        'adm.search': 'Search users', 'adm.searchPlaceholder': 'Name or email', 'adm.filterStatus': 'Status', 'adm.allStatuses': 'All',
-        'adm.noMatch': 'No users match this search.', 'adm.resetPw': 'Reset password', 'adm.resetPwTitle': 'Reset password for {name}',
-        'adm.resetPwHelp': 'Set a temporary password and share it with the user. They can change it in Settings.',
-        'adm.newPw': 'New password', 'adm.cancel': 'Cancel', 'adm.save': 'Save', 'adm.saving': 'Saving…', 'adm.pwReset': 'Password reset for {name}.',
-        'adm.pwResetError': 'The password was not reset. Try again.', 'adm.showing': '{shown} of {total} users',
         'pr.title': 'Coach prompt', 'pr.lead': 'The core instructions GymAI follows in every conversation. Changes apply from the next message.',
         'pr.default': 'Built-in prompt', 'pr.custom': 'Custom prompt', 'pr.chars': '{n} / 8,000 characters',
         'pr.save': 'Save prompt', 'pr.discard': 'Discard changes', 'pr.reset': 'Reset to built-in', 'pr.resetConfirm': 'Replace the current prompt with the built-in one? It stays in the history.',
@@ -258,9 +226,8 @@ const STRINGS = {
     ar: {
         'lang.switch': 'English',
         'lang.switchLabel': 'Switch to English',
-
         'nav.overview': 'نظرة عامة', 'nav.coach': 'المدرب', 'nav.plans': 'الخطط', 'nav.progress': 'التقدّم',
-        'nav.profile': 'الملف الشخصي', 'nav.admin': 'الإدارة', 'nav.main': 'القائمة الرئيسية',
+        'nav.profile': 'الملف الشخصي', 'nav.main': 'القائمة الرئيسية',
         'nav.signedInAs': 'مسجّل الدخول باسم {name}', 'nav.logout': 'تسجيل الخروج',
         'nav.settings': 'الإعدادات',
         'set.title': 'الإعدادات', 'set.lead': 'اختر كيف يعمل GymAI لك.',
@@ -286,13 +253,11 @@ const STRINGS = {
         'set.delete': 'حذف الحساب', 'set.deleteHelp': 'يحذف حسابك وملفك الشخصي وتقدّمك ومحادثاتك وخططك نهائيًا. لا يمكن التراجع عن ذلك.',
         'set.deletePw': 'أدخل كلمة المرور للتأكيد', 'set.deleteBtn': 'حذف حسابي', 'set.deleting': 'جارٍ الحذف…', 'set.deleteConfirm': 'هل تريد حذف حسابك وكل بياناتك نهائيًا؟',
         'set.saving': 'جارٍ الحفظ…',
-
         'goal.muscle_gain': 'بناء العضلات', 'goal.fat_loss': 'خسارة الدهون', 'goal.endurance': 'التحمّل', 'goal.general_fitness': 'لياقة عامة',
         'level.beginner': 'مبتدئ', 'level.intermediate': 'متوسط', 'level.advanced': 'متقدّم',
         'gender.male': 'ذكر', 'gender.female': 'أنثى', 'gender.other': 'آخر',
         'bmi.underweight': 'نقص في الوزن', 'bmi.normal': 'وزن صحي', 'bmi.overweight': 'زيادة في الوزن', 'bmi.obese': 'سمنة',
         'unit.cm': 'سم', 'unit.kg': 'كغ',
-
         'auth.loginHeadline': 'تمرّن مع مدرب يتذكّرك.',
         'auth.loginTitle': 'تسجيل الدخول', 'auth.loginSub': 'تابع من حيث توقفت.',
         'auth.username': 'اسم المستخدم', 'auth.password': 'كلمة المرور', 'auth.email': 'البريد الإلكتروني',
@@ -304,7 +269,6 @@ const STRINGS = {
         'auth.haveAccount': 'لديك حساب بالفعل؟', 'auth.loginLink': 'سجّل الدخول',
         'auth.loginFailed': 'اسم المستخدم أو كلمة المرور غير صحيحة.', 'auth.registerFailed': 'تعذّر إنشاء الحساب.',
         'common.offline': 'تعذّر الوصول إلى الخادم. تحقّق من اتصالك وحاول مرة أخرى.',
-
         'ov.welcomeName': 'مرحبًا بعودتك يا {name}.', 'ov.welcome': 'مرحبًا بعودتك.',
         'ov.hero': '{goal}، {level}.', 'ov.facts': 'يخطط مدربك على أساس {age} سنة{body}.', 'ov.bodyFacts': '، و{h} و{w}',
         'ov.setGoal': 'حدّد هدفك.', 'ov.setGoalFacts': 'يحتاج مدربك إلى عمرك وهدفك ومستوى لياقتك قبل أن يبني خططك.',
@@ -317,10 +281,8 @@ const STRINGS = {
         'ov.bestLift': 'أفضل {exercise}', 'ov.bestLiftNone': 'أفضل رفعة', 'ov.e1rm': 'الحد الأقصى المقدّر لتكرار واحد',
         'ov.workouts30': 'تمارين خلال 30 يومًا', 'ov.openProgress': 'افتح سجل تقدّمك الكامل',
         'ov.messagesPerDay': 'الرسائل يوميًا', 'ov.missing': 'بعض الأرقام ناقصة لأن هذه الخدمات لم تستجب: {list}.',
-
         'chart.inLast': '{total} خلال آخر {days} يومًا', 'chart.noData': 'لا توجد بيانات بعد.', 'chart.viewTable': 'عرض كجدول',
         'chart.day': 'اليوم', 'chart.count': 'العدد', 'chart.date': 'التاريخ', 'chart.value': 'القيمة',
-
         'chat.conversations': 'المحادثات', 'chat.new': 'محادثة جديدة', 'chat.open': 'افتح محادثة',
         'chat.loading': 'جارٍ تحميل المحادثات…', 'chat.loadError': 'لم يتم تحميل المحادثات. حدّث الصفحة للمحاولة مرة أخرى.',
         'chat.none': 'لا توجد محادثات بعد. اسأل مدربك شيئًا لتبدأ.', 'chat.noMessages': 'لا توجد رسائل بعد',
@@ -338,7 +300,6 @@ const STRINGS = {
         'chat.sendFailed': 'لم تُرسل الرسالة. حاول مرة أخرى.',
         'chat.offline': 'تعذّر الوصول إلى الخادم. تحقّق من اتصالك وأرسل الرسالة مرة أخرى.',
         'chat.noResponse': 'لم يصل أي رد.',
-
         'prof.title': 'الملف الشخصي', 'prof.lead': 'يستخدم مدربك هذه البيانات لتحديد حجم التمرين والأوزان وأهداف الطعام في خططك.',
         'prof.loading': 'جارٍ تحميل ملفك…', 'prof.goal': 'الهدف', 'prof.level': 'المستوى', 'prof.fitnessLevel': 'مستوى اللياقة',
         'prof.age': 'العمر', 'prof.height': 'الطول', 'prof.weight': 'الوزن', 'prof.gender': 'الجنس',
@@ -349,12 +310,10 @@ const STRINGS = {
         'prof.savedIncomplete': 'تم حفظ الملف. أضف عمرك وجنسك وهدفك ومستواك لإكماله.',
         'prof.loadError': 'لم يتم تحميل ملفك. حدّث الصفحة للمحاولة مرة أخرى.',
         'prof.saveError': 'لم يتم حفظ الملف. تحقّق من القيم وحاول مرة أخرى.',
-
         'plans.title': 'الخطط', 'plans.lead': 'خطط التمرين والتغذية التي أعدّها لك مدربك. يمكن لمدربك أيضًا الرجوع إليها عندما تسأل عنها في المحادثة.',
         'plans.loading': 'جارٍ تحميل خططك…', 'plans.empty': 'لا توجد خطط بعد. اطلب من مدربك خطة تمرين أو وجبات بصيغة PDF وستظهر هنا.',
         'plans.made': 'أُنشئت في {date}، ملف PDF بحجم {size}', 'plans.preview': 'معاينة', 'plans.opening': 'جارٍ الفتح…', 'plans.download': 'تنزيل',
         'plans.close': 'إغلاق المعاينة', 'plans.loadError': 'لم يتم تحميل خططك. حدّث الصفحة للمحاولة مرة أخرى.',
-
         'prog.title': 'التقدّم', 'prog.lead': 'سجّل وزنك ورفعاتك. يقرأ مدربك هذا السجل ويعدّل خططك بناءً عليه.',
         'prog.tip': 'يمكنك أيضًا أن تقول لمدربك «رفعت 60 كغ في تمرين البنش 8 مرات» وسيسجّلها لك.',
         'prog.logWeighIn': 'سجّل وزنك', 'prog.logLift': 'سجّل رفعة', 'prog.date': 'التاريخ',
@@ -374,21 +333,7 @@ const STRINGS = {
         'prog.deleteError': 'لم يُحذف الإدخال. حاول مرة أخرى.',
         'prog.setLine': '{weight} × {reps}', 'prog.setsLine': '{weight} × {reps}، {sets} مجموعات', 'prog.bodyweightShort': 'وزن الجسم',
         'prog.entryCol': 'الإدخال', 'prog.detailCol': 'التفاصيل',
-
-        'adm.title': 'الإدارة', 'adm.refresh': 'تحديث', 'adm.lead': 'نشاط المنصة وحالة المستخدمين والأدوار. تُحدَّث الأرقام مرة في الدقيقة على الأكثر.',
-        'adm.users': 'المستخدمون', 'adm.admins': '{n} مسؤولين', 'adm.admin1': 'مسؤول واحد', 'adm.active7': 'نشطون خلال 7 أيام', 'adm.profiles': 'الملفات الشخصية',
-        'adm.avgAge': 'متوسط العمر {n}', 'adm.conversations': 'المحادثات', 'adm.userMessages': 'رسائل المستخدمين', 'adm.files': 'الملفات',
-        'adm.messagesPerDay': 'الرسائل يوميًا', 'adm.signups': 'التسجيلات يوميًا', 'adm.goals': 'الأهداف', 'adm.levels': 'مستويات اللياقة', 'adm.genders': 'الجنس',
         'status.active': 'نشط', 'status.idle': 'خامل', 'status.new': 'جديد',
-        'adm.colUser': 'المستخدم', 'adm.colRole': 'الدور', 'adm.colStatus': 'الحالة', 'adm.colProfile': 'الملف', 'adm.colChats': 'المحادثات',
-        'adm.colMessages': 'الرسائل', 'adm.colLastActive': 'آخر نشاط', 'adm.colJoined': 'الانضمام', 'adm.colActions': 'الإجراءات',
-        'adm.roleAdmin': 'مسؤول', 'adm.roleUser': 'مستخدم', 'adm.incomplete': 'غير مكتمل',
-        'adm.makeUser': 'اجعله مستخدمًا', 'adm.makeAdmin': 'اجعله مسؤولًا',
-        'adm.cantDemoteSelf': 'لا يمكنك إزالة دور المسؤول عن نفسك', 'adm.cantDeleteSelf': 'لا يمكنك حذف نفسك',
-        'adm.deleteUser': 'حذف {name}', 'adm.deleteConfirm': 'حذف المستخدم "{name}" وكل بياناته؟ لا يمكن التراجع عن ذلك.',
-        'adm.roleError': 'لم يتغيّر الدور. حاول مرة أخرى.', 'adm.deleteError': 'لم يُحذف المستخدم. حاول مرة أخرى.',
-        'adm.loadError': 'لم يتم تحميل بيانات الإدارة. استخدم زر التحديث للمحاولة مرة أخرى.',
-        'adm.partial': 'بعض الأرقام ناقصة لأن هذه الخدمات لم تستجب: {list}.', 'adm.loading': 'جارٍ تحميل بيانات الإدارة…',
         'nav.nutrition': 'التغذية',
         'app.help': 'اختر مظهر GymAI على هذا الجهاز. تُطبّق التغييرات فورًا.', 'app.reset': 'إعادة ضبط المظهر',
         'app.style': 'نمط السمة', 'app.styleAuto': 'تلقائي', 'app.styleAutoHint': 'يتبع ملفك الشخصي: {name}',
@@ -402,7 +347,6 @@ const STRINGS = {
         'app.preview': 'معاينة', 'app.previewTitle': 'يوم الأرجل، الأسبوع 6', 'app.previewBody': 'قرفصاء خلفي 4 × 6 بوزن 82.5 كغ. استرح 2–3 دقائق بين المجموعات.',
         'app.previewBtn': 'سجّل هذه المجموعة', 'app.previewLink': 'اعرض الخطة كاملة',
         'auth.perkPlans': 'خطط تمرين ووجبات مبنية على رفعاتك', 'auth.perkPrs': 'يسجّل كل مجموعة ويحتفل بأرقامك القياسية', 'auth.perkMemory': 'يتذكّر إصاباتك ونظامك الغذائي وأهدافك',
-        'adm.tabBadges': 'الأوسمة',
         'bdg.help': 'أنشئ أوسمة والقاعدة التي تمنحها. يحصل المستخدم على الوسام تلقائيًا عندما تحقق سجلاته القاعدة، بما في ذلك نشاطه السابق.',
         'bdg.new': 'وسام جديد', 'bdg.newTitle': 'وسام جديد', 'bdg.editTitle': 'تعديل الوسام', 'bdg.name': 'الاسم', 'bdg.nameAr': 'الاسم بالعربية (اختياري)',
         'bdg.desc': 'الوصف', 'bdg.descAr': 'الوصف بالعربية (اختياري)', 'bdg.rule': 'القاعدة', 'bdg.threshold': 'الهدف',
@@ -481,13 +425,6 @@ const STRINGS = {
         'wr.noData': 'لم يُسجَّل شيء الأسبوع الماضي. سجّل تمارينك أو وزنك أو وجباتك هذا الأسبوع وسيكون تقريرك جاهزًا يوم الإثنين القادم.',
         'wr.dataOnly': 'أُعدّ من أرقامك لأن المدرب الذكي لم يكن متاحًا. جرّب إعادة الإنشاء لاحقًا.',
         'wr.download': 'تنزيل PDF', 'wr.inPlans': 'افتح في الخطط', 'wr.regenerate': 'إعادة الإنشاء', 'wr.error': 'تعذّر تجهيز التقرير الآن.',
-        'adm.portal': 'بوابة الإدارة', 'adm.tabs': 'أقسام الإدارة',
-        'adm.tabOverview': 'نظرة عامة', 'adm.tabUsers': 'المستخدمون', 'adm.tabPrompt': 'تعليمات المدرب', 'adm.tabKnowledge': 'قاعدة المعرفة',
-        'adm.search': 'ابحث عن مستخدم', 'adm.searchPlaceholder': 'الاسم أو البريد', 'adm.filterStatus': 'الحالة', 'adm.allStatuses': 'الكل',
-        'adm.noMatch': 'لا يوجد مستخدمون مطابقون.', 'adm.resetPw': 'إعادة تعيين كلمة المرور', 'adm.resetPwTitle': 'إعادة تعيين كلمة مرور {name}',
-        'adm.resetPwHelp': 'عيّن كلمة مرور مؤقتة وشاركها مع المستخدم. يمكنه تغييرها من الإعدادات.',
-        'adm.newPw': 'كلمة المرور الجديدة', 'adm.cancel': 'إلغاء', 'adm.save': 'حفظ', 'adm.saving': 'جارٍ الحفظ…', 'adm.pwReset': 'تمت إعادة تعيين كلمة مرور {name}.',
-        'adm.pwResetError': 'لم تتم إعادة تعيين كلمة المرور. حاول مرة أخرى.', 'adm.showing': '{shown} من {total} مستخدمين',
         'pr.title': 'تعليمات المدرب', 'pr.lead': 'التعليمات الأساسية التي يتبعها GymAI في كل محادثة. تُطبَّق التغييرات من الرسالة التالية.',
         'pr.default': 'التعليمات المدمجة', 'pr.custom': 'تعليمات مخصّصة', 'pr.chars': '{n} / 8,000 حرف',
         'pr.save': 'حفظ التعليمات', 'pr.discard': 'تجاهل التغييرات', 'pr.reset': 'استعادة المدمجة', 'pr.resetConfirm': 'استبدال التعليمات الحالية بالمدمجة؟ ستبقى في السجل.',
@@ -508,9 +445,7 @@ const STRINGS = {
         'kb.loading': 'جارٍ تحميل المستندات…', 'kb.loadError': 'لم يتم تحميل المستندات. حدّث الصفحة للمحاولة مرة أخرى.', 'kb.added': 'أُضيف في {date}',
     },
 };
-
 const LOCALES = { en: 'en', ar: 'ar-u-nu-latn' };
-
 function initialLang() {
     try {
         const saved = localStorage.getItem('lang');
@@ -518,18 +453,14 @@ function initialLang() {
     } catch { /* storage blocked */ }
     return navigator.language?.startsWith('ar') ? 'ar' : 'en';
 }
-
 const I18nContext = createContext(null);
-
 export function LanguageProvider({ children }) {
     const [lang, setLang] = useState(initialLang);
-
     useEffect(() => {
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
         try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
     }, [lang]);
-
     const value = useMemo(() => {
         const locale = LOCALES[lang];
         const t = (key, vars) => {
@@ -555,14 +486,11 @@ export function LanguageProvider({ children }) {
             shortDate: (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(locale, { month: 'short', day: 'numeric', timeZone: 'UTC' }),
         };
     }, [lang]);
-
     return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
-
 export function useI18n() {
     return useContext(I18nContext);
 }
-
 export function LanguageToggle({ className = '' }) {
     const { t, toggle, lang } = useI18n();
     return (

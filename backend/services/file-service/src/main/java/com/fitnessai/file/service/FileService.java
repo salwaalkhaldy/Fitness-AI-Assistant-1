@@ -1,7 +1,6 @@
 package com.fitnessai.file.service;
 
 import com.fitnessai.file.client.KnowledgeClient;
-import com.fitnessai.file.dto.FileDtos.FileStats;
 import com.fitnessai.file.dto.FileDtos.FileView;
 import com.fitnessai.file.dto.FileDtos.GenerateRequest;
 import com.fitnessai.file.model.FileRecord;
@@ -154,10 +153,6 @@ public class FileService {
         return files.findByOwnerIdOrderByCreatedAtDesc(caller.userId()).stream().map(FileView::from).toList();
     }
 
-    public List<FileView> all() {
-        return files.findAllByOrderByCreatedAtDesc().stream().map(FileView::from).toList();
-    }
-
     public Download download(Caller caller, long id) {
         FileRecord f = readable(caller, id);
         try {
@@ -192,21 +187,6 @@ public class FileService {
         List<FileRecord> owned = files.findByOwnerId(userId);
         owned.forEach(this::deleteObjectQuietly);
         files.deleteAll(owned);
-    }
-
-    public FileStats stats() {
-        Map<String, Long> byType = new TreeMap<>();
-        Map<String, Long> byStatus = new TreeMap<>();
-        long total = 0;
-        long bytes = 0;
-        for (Object[] row : files.countsByTypeAndStatus()) {
-            long count = (Long) row[2];
-            byType.merge(((Enum<?>) row[0]).name().toLowerCase(Locale.ROOT), count, Long::sum);
-            byStatus.merge(((Enum<?>) row[1]).name().toLowerCase(Locale.ROOT), count, Long::sum);
-            total += count;
-            bytes += ((Number) row[3]).longValue();
-        }
-        return new FileStats(total, bytes, byType, byStatus);
     }
 
     /** Owner, any admin, or anyone for shared uploads. 404 otherwise so ids can't be probed. */

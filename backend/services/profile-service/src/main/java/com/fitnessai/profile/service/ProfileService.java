@@ -1,7 +1,6 @@
 package com.fitnessai.profile.service;
 
 import com.fitnessai.profile.dto.ProfileDtos.ProfileResponse;
-import com.fitnessai.profile.dto.ProfileDtos.ProfileStats;
 import com.fitnessai.profile.dto.ProfileDtos.ProfileUpdateRequest;
 import com.fitnessai.profile.model.Profile;
 import com.fitnessai.profile.repository.PreferencesRepository;
@@ -42,26 +41,12 @@ public class ProfileService {
         return ProfileResponse.from(profiles.save(profile));
     }
 
-    public List<ProfileResponse> all() {
-        return profiles.findAll().stream().map(ProfileResponse::from).toList();
-    }
-
     @Transactional
     public void deleteForUser(long userId) {
         profiles.deleteById(userId);
         progress.deleteForUser(userId);
         preferences.deleteById(userId);
         history.deleteForUser(userId);
-    }
-
-    public ProfileStats stats() {
-        Double avgAge = profiles.averageAge();
-        return new ProfileStats(
-                profiles.count(),
-                avgAge == null ? null : Math.round(avgAge * 10.0) / 10.0,
-                toMap(profiles.countByGoal()),
-                toMap(profiles.countByLevel()),
-                toMap(profiles.countByGender()));
     }
 
     private static Map<String, Long> toMap(List<Object[]> rows) {

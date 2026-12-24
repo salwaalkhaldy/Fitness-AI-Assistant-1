@@ -6,7 +6,6 @@ import com.fitnessai.user.dto.AuthDtos.PasswordChangeRequest;
 import com.fitnessai.user.dto.AuthDtos.LoginRequest;
 import com.fitnessai.user.dto.AuthDtos.RegisterRequest;
 import com.fitnessai.user.dto.AuthDtos.UserResponse;
-import com.fitnessai.user.dto.AuthDtos.UserStats;
 import com.fitnessai.user.exception.ApiException;
 import com.fitnessai.user.model.Role;
 import com.fitnessai.user.model.User;
@@ -110,52 +109,6 @@ public class UserService {
 
     public UserResponse me(long userId) {
         return UserResponse.from(find(userId));
-    }
-
-    public List<UserResponse> listAll() {
-        return users.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream()
-                .map(UserResponse::from)
-                .toList();
-    }
-
-    @Transactional
-    public UserResponse updateRole(long targetId, Role role, long actingAdminId) {
-        if (targetId == actingAdminId && role != Role.ADMIN) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "You cannot remove your own admin role.");
-        }
-        User user = find(targetId);
-        user.setRole(role);
-        return UserResponse.from(user);
-    }
-
-    @Transactional
-    public void resetPassword(long targetId, String newPassword) {
-        find(targetId).setPasswordHash(passwordEncoder.encode(newPassword));
-    }
-
-    @Transactional
-    public void delete(long targetId, long actingAdminId) {
-        if (targetId == actingAdminId) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "You cannot delete your own account.");
-        }
-        users.delete(find(targetId));
-        events.userDeleted(targetId);
-    }
-
-    public UserStats stats() {
-        Map<String, Long> byRole = new LinkedHashMap<>();
-        Arrays.stream(Role.values()).forEach(r -> byRole.put(r.name().toLowerCase(), users.countByRole(r)));
-
-        LocalDate today = LocalDate.now(ZoneOffset.UTC);
-        Map<String, Long> signupsByDay = new TreeMap<>();
-        for (int i = 29; i >= 0; i--) {
-            signupsByDay.put(today.minusDays(i).toString(), 0L);
-        }
-        Instant since = today.minusDays(29).atStartOfDay(ZoneOffset.UTC).toInstant();
-        users.findSignupTimesSince(since).forEach(t ->
-                signupsByDay.merge(t.atZone(ZoneOffset.UTC).toLocalDate().toString(), 1L, Long::sum));
-
-        return new UserStats(users.count(), byRole, signupsByDay);
     }
 
     private User find(long id) {

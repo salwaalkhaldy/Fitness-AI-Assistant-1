@@ -60,17 +60,6 @@ public final class ChatDtos {
     public record MyChatStats(long conversations, long messagesSent, Instant lastActive, Map<String, Long> messagesByDay) {
     }
 
-    public record UserActivity(long userId, long conversations, long messagesSent, Instant lastActive) {
-    }
-
-    public record ChatAdminStats(
-            long totalConversations,
-            long totalUserMessages,
-            long totalAssistantMessages,
-            long activeUsersLast7Days,
-            Map<String, Long> messagesByDay) {
-    }
-
     // ── Downstream payloads ──────────────────────────────────────────────────
 
     public record GeneratedFile(Long id, String filename, String downloadUrl) {

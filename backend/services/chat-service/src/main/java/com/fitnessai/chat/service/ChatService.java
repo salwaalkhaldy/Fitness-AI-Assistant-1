@@ -49,14 +49,12 @@ public class ChatService {
     private final LongTermMemoryExtractor longTermMemory;
     private final DownstreamClients clients;
     private final AssistantModel model;
-    private final PromptService prompts;
     private final WebSearch web;
     private final UserContextService userContext;
 
     public ChatService(ConversationStore store, ShortTermMemory memory, LongTermMemoryExtractor longTermMemory,
-                       DownstreamClients clients, AssistantModel model, PromptService prompts, WebSearch web,
+                       DownstreamClients clients, AssistantModel model, WebSearch web,
                        UserContextService userContext) {
-        this.prompts = prompts;
         this.web = web;
         this.userContext = userContext;
         this.store = store;
@@ -88,7 +86,7 @@ public class ChatService {
 
         String reply;
         try {
-            reply = model.reply(SystemPrompt.build(prompts.activeBase(), profile, preferences, userData, context, req.arabic()), history, message, tools);
+            reply = model.reply(SystemPrompt.build(SystemPrompt.BASE, profile, preferences, userData, context, req.arabic()), history, message, tools);
         } catch (Exception e) {
             // Spring AI wraps provider errors ("Failed to generate content"); log the root cause too.
             String cause = NestedExceptionUtils.getMostSpecificCause(e).toString();

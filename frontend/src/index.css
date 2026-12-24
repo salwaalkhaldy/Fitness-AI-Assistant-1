@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
 
 :root {
-    --chalk: #F1F3F2;
+    --chalk: #f2efef;
     --paper: #FCFDFC;
     --iron: #1C2321;
     --iron-2: #2E3835;
@@ -952,7 +952,7 @@ html { scrollbar-color: var(--rule) transparent; }
         rgba(var(--rail-tint), 0.86) 60%, rgba(var(--rail-tint), 0.62) 82%, rgba(var(--rail-tint), 0.9) 100%);
 }
 :root[data-persona="female"] .rail::before { filter: saturate(0.9) brightness(0.8); }
-.rail-link.active { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(2px); }
+.rail-link.active { background: rgba(145, 13, 13, 0.1); backdrop-filter: blur(2px); }
 .rail-link:hover { background: rgba(255, 255, 255, 0.08); }
 .rail-foot { border-top-color: rgba(255, 255, 255, 0.12); }
 @media (max-width: 760px) { .rail::before, .rail::after { display: none; } }

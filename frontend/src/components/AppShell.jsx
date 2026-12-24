@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, MessageSquare, FileText, TrendingUp, Utensils, User, Shield, LogOut, Settings as SettingsIcon, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import { getUser, isAdmin, logout } from '../api';
+import { LayoutDashboard, MessageSquare, FileText, TrendingUp, Utensils, User, LogOut, Settings as SettingsIcon, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { getUser, logout } from '../api';
 import { useI18n } from '../i18n';
 import { usePrefs } from '../prefs';
 import { usePersistentToggle } from '../usePersistentToggle';
@@ -23,9 +23,7 @@ function AppShell({ children, bare = false }) {
     const { ensureLoaded } = usePrefs();
     const [collapsed, toggleCollapsed] = usePersistentToggle('gymai.rail.collapsed');
     useEffect(() => { ensureLoaded(); }, [ensureLoaded]);
-    const sections = isAdmin()
-        ? [...SECTIONS, { to: '/admin', key: 'nav.admin', icon: Shield, plate: 'steel' }]
-        : SECTIONS;
+    const sections = SECTIONS;
 
     const handleLogout = () => {
         logout();

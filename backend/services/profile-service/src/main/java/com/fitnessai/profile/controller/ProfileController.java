@@ -3,7 +3,6 @@ package com.fitnessai.profile.controller;
 import com.fitnessai.profile.service.HistoryService;
 import com.fitnessai.profile.dto.ApiResponse;
 import com.fitnessai.profile.dto.ProfileDtos.ProfileResponse;
-import com.fitnessai.profile.dto.ProfileDtos.ProfileStats;
 import com.fitnessai.profile.dto.ProfileDtos.ProfileUpdateRequest;
 import com.fitnessai.profile.service.ProfileService;
 import jakarta.validation.Valid;
@@ -47,24 +46,6 @@ public class ProfileController {
     public ApiResponse<ProfileResponse> update(@AuthenticationPrincipal Jwt jwt,
                                                @Valid @RequestBody ProfileUpdateRequest req) {
         return ApiResponse.ok(profiles.upsert(userId(jwt), req));
-    }
-
-    @GetMapping("/admin/users/{userId}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<ProfileResponse> forUser(@PathVariable long userId) {
-        return ApiResponse.ok(profiles.get(userId));
-    }
-
-    @GetMapping("/admin/stats")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<ProfileStats> stats() {
-        return ApiResponse.ok(profiles.stats());
-    }
-
-    @GetMapping("/admin/all")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<Map<String, List<ProfileResponse>>> all() {
-        return ApiResponse.ok(Map.of("profiles", profiles.all()));
     }
 
     private static long userId(Jwt jwt) {

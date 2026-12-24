@@ -11,17 +11,11 @@ import MyPlans from './components/MyPlans';
 import Progress from './components/Progress';
 import Settings from './components/Settings';
 import Nutrition from './components/Nutrition';
-import AdminPanel from './components/AdminPanel';
-import { apiFetch, isAdmin, isAuthenticated } from './api';
+import { apiFetch, isAuthenticated } from './api';
 
 
 function RequireAuth({ children }) {
     return isAuthenticated() ? children : <Navigate to="/login" replace />;
-}
-
-function RequireAdmin({ children }) {
-    if (!isAuthenticated()) return <Navigate to="/login" replace />;
-    return isAdmin() ? children : <Navigate to="/dashboard" replace />;
 }
 
 
@@ -84,7 +78,6 @@ function App() {
                 <Route path="/nutrition" element={<RequireAuth><AppShell><Nutrition /></AppShell></RequireAuth>} />
                 <Route path="/settings" element={<RequireAuth><AppShell><Settings /></AppShell></RequireAuth>} />
                 <Route path="/plans" element={<RequireAuth><AppShell><MyPlans /></AppShell></RequireAuth>} />
-                <Route path="/admin/*" element={<RequireAdmin><AppShell><AdminPanel /></AppShell></RequireAdmin>} />
                 <Route
                     path="/chat"
                     element={

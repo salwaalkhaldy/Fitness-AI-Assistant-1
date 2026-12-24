@@ -64,12 +64,4 @@ public final class ProfileDtos {
             return e == null ? null : e.name().toLowerCase(Locale.ROOT);
         }
     }
-
-    public record ProfileStats(
-            long totalProfiles,
-            Double averageAge,
-            Map<String, Long> byGoal,
-            Map<String, Long> byLevel,
-            Map<String, Long> byGender) {
-    }
 }

@@ -127,7 +127,10 @@ services:
         condition: service_healthy
 
   chat-service:
-    build: ../backend/services/chat-service
+    # Built from the repo root so the Dockerfile can include docs/SYSTEM_PROMPT.md.
+    build:
+      context: ..
+      dockerfile: backend/services/chat-service/Dockerfile
     restart: unless-stopped
     environment:
       <<: *service-env

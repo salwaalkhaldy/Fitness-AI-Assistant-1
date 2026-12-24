@@ -192,12 +192,6 @@ class FileServiceIntegrationTest {
         assertThat(PdfTextExtractor.looksLikePdf(downloaded)).isTrue();
         assertThat(extractor.extract(downloaded))
                 .contains("Your 4-Week Fat Loss Plan", "8k steps daily", "300 kcal deficit — high protein");
-
-        // stats are admin-only
-        mvc.perform(get("/api/v1/files/admin/stats").with(user(7, "USER", "t"))).andExpect(status().isForbidden());
-        mvc.perform(get("/api/v1/files/admin/stats").with(user(1, "ADMIN", "t")))
-                .andExpect(jsonPath("$.data.totalFiles").value(1))
-                .andExpect(jsonPath("$.data.byType.generated").value(1));
     }
 
     @Test

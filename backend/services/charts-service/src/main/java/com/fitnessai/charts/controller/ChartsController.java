@@ -29,23 +29,4 @@ public class ChartsController {
     public ApiResponse<Map<String, Object>> me(@AuthenticationPrincipal Jwt jwt) {
         return ApiResponse.ok(charts.me(Long.parseLong(jwt.getSubject()), jwt.getTokenValue()));
     }
-
-    // Checked here as well as downstream, so a non-admin gets a clean 403
-    // instead of a dashboard full of "unavailable" sections.
-    @GetMapping("/admin/overview")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<Map<String, Object>> overview(@AuthenticationPrincipal Jwt jwt) {
-        return ApiResponse.ok(charts.adminOverview(jwt.getTokenValue()));
-    }
-
-    @GetMapping("/admin/users")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<Map<String, Object>> users(@AuthenticationPrincipal Jwt jwt) {
-        return ApiResponse.ok(charts.adminUsers(jwt.getTokenValue()));
-    }
-
-    @ExceptionHandler(AccessDeniedException.class)
-    ResponseEntity<ApiResponse<Void>> denied(AccessDeniedException e) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ApiResponse.error("Admin privileges required."));
-    }
 }

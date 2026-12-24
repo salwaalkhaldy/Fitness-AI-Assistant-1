@@ -9,7 +9,7 @@ import Achievements from './Achievements';
 
 const DAY_MS = 86400000;
 
-// Same thresholds as charts-service, so the label matches what admins see.
+// Same thresholds as charts-service.
 const bmiCategory = (bmi) => (bmi < 18.5 ? 'underweight' : bmi < 25 ? 'normal' : bmi < 30 ? 'overweight' : 'obese');
 
 function Dashboard() {

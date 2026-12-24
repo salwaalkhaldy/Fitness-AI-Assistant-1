@@ -117,19 +117,6 @@ class ChatFlowIntegrationTest {
         mvc.perform(delete("/api/v1/chat/" + chatId).with(user(8, "USER", "tok-8")))
                 .andExpect(status().isNotFound());
 
-        // admin oversight + stats; plain users are blocked
-        mvc.perform(get("/api/v1/chat/admin/stats").with(user(7, "USER", "tok-7"))).andExpect(status().isForbidden());
-        mvc.perform(get("/api/v1/chat/admin/stats").with(user(1, "ADMIN", "tok-1")))
-                .andExpect(jsonPath("$.data.totalConversations").value(1))
-                .andExpect(jsonPath("$.data.totalUserMessages").value(2))
-                .andExpect(jsonPath("$.data.activeUsersLast7Days").value(1));
-        mvc.perform(get("/api/v1/chat/admin/chats/" + chatId + "/messages").with(user(1, "ADMIN", "tok-1")))
-                .andExpect(jsonPath("$.data.user_id").value(7));
-        mvc.perform(get("/api/v1/chat/admin/activity").with(user(1, "ADMIN", "tok-1")))
-                .andExpect(jsonPath("$.data.activity.length()").value(1))
-                .andExpect(jsonPath("$.data.activity[0].userId").value(7))
-                .andExpect(jsonPath("$.data.activity[0].conversations").value(1))
-                .andExpect(jsonPath("$.data.activity[0].messagesSent").value(2));
         mvc.perform(get("/api/v1/chat/stats/me").with(user(7, "USER", "tok-7")))
                 .andExpect(jsonPath("$.data.conversations").value(1))
                 .andExpect(jsonPath("$.data.messagesSent").value(2));

@@ -18,10 +18,6 @@ export function isAuthenticated() {
     return !!getToken();
 }
 
-export function isAdmin() {
-    return localStorage.getItem('role') === 'admin';
-}
-
 export function storeSession({ access_token, user_id, username, email, role }) {
     localStorage.setItem('token', access_token);
     localStorage.setItem('user_id', user_id);

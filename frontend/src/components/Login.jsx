@@ -26,8 +26,7 @@ function Login() {
             const result = await response.json();
             if (result.status === 'success') {
                 storeSession(result.data);
-                // admins land in the admin portal
-                navigate(result.data.role === 'admin' ? '/admin' : '/dashboard');
+                navigate('/dashboard');
             } else {
                 setError(errorMessage(result, t('auth.loginFailed')));
             }

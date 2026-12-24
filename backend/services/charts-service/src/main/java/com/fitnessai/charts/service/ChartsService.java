@@ -29,9 +29,7 @@ import java.util.concurrent.Executors;
 public class ChartsService {
 
     private static final Logger log = LoggerFactory.getLogger(ChartsService.class);
-    static final Duration ADMIN_TTL = Duration.ofSeconds(60);
     static final Duration USER_TTL = Duration.ofSeconds(15);
-    static final long ACTIVE_WITHIN_DAYS = 7;
 
     private final ServiceClient client;
     private final ChartCache cache;
@@ -74,98 +72,6 @@ public class ChartsService {
 
     // ── Admin dashboards ────────────────────────────────────────────────────
 
-    public Map<String, Object> adminOverview(String token) {
-        return cache.getOrCompute("charts:admin:overview", ADMIN_TTL, () -> {
-            Fetch f = new Fetch(token);
-            var users = f.get(Service.USER, "/api/v1/users/admin/stats");
-            var profiles = f.get(Service.PROFILE, "/api/v1/profile/admin/stats");
-            var chat = f.get(Service.CHAT, "/api/v1/chat/admin/stats");
-            var files = f.get(Service.FILE, "/api/v1/files/admin/stats");
-            f.await();
-
-            Map<String, Object> u = users.join();
-            Map<String, Object> p = profiles.join();
-            Map<String, Object> c = chat.join();
-            Map<String, Object> fl = files.join();
-
-            Map<String, Object> kpis = new LinkedHashMap<>();
-            kpis.put("totalUsers", num(u, "totalUsers"));
-            kpis.put("admins", num(map(u, "byRole"), "admin"));
-            kpis.put("profilesCreated", num(p, "totalProfiles"));
-            kpis.put("averageAge", p.get("averageAge"));
-            kpis.put("conversations", num(c, "totalConversations"));
-            kpis.put("userMessages", num(c, "totalUserMessages"));
-            kpis.put("assistantMessages", num(c, "totalAssistantMessages"));
-            kpis.put("activeUsersLast7Days", num(c, "activeUsersLast7Days"));
-            kpis.put("files", num(fl, "totalFiles"));
-            kpis.put("storageBytes", num(fl, "totalBytes"));
-
-            Map<String, Object> out = new LinkedHashMap<>();
-            out.put("kpis", kpis);
-            out.put("series", Map.of(
-                    "signupsByDay", u.getOrDefault("signupsByDay", Map.of()),
-                    "messagesByDay", c.getOrDefault("messagesByDay", Map.of())));
-            out.put("distributions", Map.of(
-                    "roles", map(u, "byRole"),
-                    "goals", map(p, "byGoal"),
-                    "levels", map(p, "byLevel"),
-                    "genders", map(p, "byGender"),
-                    "fileTypes", map(fl, "byType"),
-                    "fileStatuses", map(fl, "byStatus")));
-            return f.finish(out);
-        });
-    }
-
-    /** Every user with profile completeness and chat activity joined in, plus a derived status. */
-    public Map<String, Object> adminUsers(String token) {
-        return cache.getOrCompute("charts:admin:users", ADMIN_TTL, () -> {
-            Fetch f = new Fetch(token);
-            var users = f.get(Service.USER, "/api/v1/users");
-            var profiles = f.get(Service.PROFILE, "/api/v1/profile/admin/all");
-            var activity = f.get(Service.CHAT, "/api/v1/chat/admin/activity");
-            f.await();
-
-            Map<Long, Map<String, Object>> profileByUser = byId(list(profiles.join(), "profiles"), "userId");
-            Map<Long, Map<String, Object>> activityByUser = byId(list(activity.join(), "activity"), "userId");
-            Instant activeCutoff = Instant.now().minus(ACTIVE_WITHIN_DAYS, ChronoUnit.DAYS);
-
-            List<Map<String, Object>> rows = new ArrayList<>();
-            for (Map<String, Object> user : list(users.join(), "users")) {
-                long id = num(user, "id");
-                Map<String, Object> prof = profileByUser.getOrDefault(id, Map.of());
-                Map<String, Object> act = activityByUser.getOrDefault(id, Map.of());
-                Instant lastActive = instant(act.get("lastActive"));
-
-                Map<String, Object> row = new LinkedHashMap<>();
-                row.put("id", id);
-                row.put("username", user.get("username"));
-                row.put("email", user.get("email"));
-                row.put("role", user.get("role"));
-                row.put("joined", user.get("created_at"));
-                row.put("profileComplete", Boolean.TRUE.equals(prof.get("complete")));
-                row.put("goal", prof.get("goal"));
-                row.put("level", prof.get("level"));
-                row.put("bmi", prof.get("bmi"));
-                row.put("conversations", num(act, "conversations"));
-                row.put("messagesSent", num(act, "messagesSent"));
-                row.put("lastActive", lastActive == null ? null : lastActive.toString());
-                row.put("status", status(lastActive, activeCutoff));
-                rows.add(row);
-            }
-            rows.sort(Comparator.comparing((Map<String, Object> r) -> instant(r.get("lastActive")),
-                    Comparator.nullsLast(Comparator.reverseOrder())));
-
-            Map<String, Long> statusCounts = new LinkedHashMap<>();
-            for (String s : List.of("active", "idle", "new")) {
-                statusCounts.put(s, rows.stream().filter(r -> s.equals(r.get("status"))).count());
-            }
-            Map<String, Object> out = new LinkedHashMap<>();
-            out.put("users", rows);
-            out.put("statusCounts", statusCounts);
-            return f.finish(out);
-        });
-    }
-
     // ── Helpers ─────────────────────────────────────────────────────────────
 
     /** Runs a dashboard's downstream calls concurrently and records which ones failed. */
@@ -205,13 +111,6 @@ public class ChartsService {
         }
     }
 
-    static String status(Instant lastActive, Instant activeCutoff) {
-        if (lastActive == null) {
-            return "new";
-        }
-        return lastActive.isAfter(activeCutoff) ? "active" : "idle";
-    }
-
     static String bmiCategory(Object bmi) {
         if (!(bmi instanceof Number n)) {
             return null;
@@ -247,11 +146,5 @@ public class ChartsService {
     @SuppressWarnings("unchecked")
     static List<Map<String, Object>> list(Map<String, Object> m, String key) {
         return m.get(key) instanceof List<?> v ? (List<Map<String, Object>>) v : List.of();
-    }
-
-    private static Map<Long, Map<String, Object>> byId(List<Map<String, Object>> rows, String idKey) {
-        Map<Long, Map<String, Object>> out = new HashMap<>();
-        rows.forEach(r -> out.put(num(r, idKey), r));
-        return out;
     }
 }

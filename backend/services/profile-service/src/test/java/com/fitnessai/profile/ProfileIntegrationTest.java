@@ -31,7 +31,7 @@ class ProfileIntegrationTest {
     @Autowired ProfileService profileService;
 
     @Test
-    void ownProfileAndAdminViews() throws Exception {
+    void ownProfileViews() throws Exception {
         // no profile yet -> empty, incomplete
         mvc.perform(get("/api/v1/profile/me").with(user(7, "USER")))
                 .andExpect(status().isOk())
@@ -59,23 +59,6 @@ class ProfileIntegrationTest {
 
         // auth boundaries
         mvc.perform(get("/api/v1/profile/me")).andExpect(status().isUnauthorized());
-        mvc.perform(get("/api/v1/profile/admin/stats").with(user(7, "USER"))).andExpect(status().isForbidden());
-
-        // admin views
-        mvc.perform(put("/api/v1/profile/me").with(user(8, "USER")).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"age\":40,\"goal\":\"muscle_gain\"}")).andExpect(status().isOk());
-        mvc.perform(get("/api/v1/profile/admin/stats").with(user(1, "ADMIN")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.totalProfiles").value(2))
-                .andExpect(jsonPath("$.data.averageAge").value(35.0))
-                .andExpect(jsonPath("$.data.byGoal.fat_loss").value(1))
-                .andExpect(jsonPath("$.data.byGoal.muscle_gain").value(1));
-        mvc.perform(get("/api/v1/profile/admin/users/7").with(user(1, "ADMIN")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.level").value("beginner"));
-        mvc.perform(get("/api/v1/profile/admin/all").with(user(1, "ADMIN")))
-                .andExpect(jsonPath("$.data.profiles.length()").value(2));
-        mvc.perform(get("/api/v1/profile/admin/all").with(user(7, "USER"))).andExpect(status().isForbidden());
 
         // user-deleted event handling path
         profileService.deleteForUser(7);

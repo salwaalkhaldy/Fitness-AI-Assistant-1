@@ -47,9 +47,6 @@ public final class FileDtos {
         }
     }
 
-    public record FileStats(long totalFiles, long totalBytes, Map<String, Long> byType, Map<String, Long> byStatus) {
-    }
-
     // knowledge-service payload
     public record IndexRequest(String documentId, String filename, boolean shared, List<String> chunks) {
     }

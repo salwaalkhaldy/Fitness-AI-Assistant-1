@@ -1,8 +1,6 @@
 package com.fitnessai.chat.service;
 
-import com.fitnessai.chat.dto.ChatDtos.ChatAdminStats;
 import com.fitnessai.chat.dto.ChatDtos.MyChatStats;
-import com.fitnessai.chat.dto.ChatDtos.UserActivity;
 import com.fitnessai.chat.model.ChatMessage.Role;
 import com.fitnessai.chat.repository.ChatMessageRepository;
 import com.fitnessai.chat.repository.ConversationRepository;
@@ -38,30 +36,6 @@ public class ChatStatsService {
                 messages.countByUserIdAndRole(userId, Role.USER),
                 messages.lastActivity(userId),
                 daily(messages.messageTimesSince(userId, Role.USER, windowStart())));
-    }
-
-    public ChatAdminStats global() {
-        return new ChatAdminStats(
-                conversations.count(),
-                messages.countByRole(Role.USER),
-                messages.countByRole(Role.ASSISTANT),
-                messages.activeUsersSince(Instant.now().minus(7, ChronoUnit.DAYS)),
-                daily(messages.allMessageTimesSince(Role.USER, windowStart())));
-    }
-
-    public List<UserActivity> activityByUser() {
-        Map<Long, Long> conversationCounts = new HashMap<>();
-        conversations.countsByUser().forEach(r -> conversationCounts.put((Long) r[0], (Long) r[1]));
-        Map<Long, UserActivity> out = new HashMap<>();
-        for (Object[] r : messages.activityByUser(Role.USER)) {
-            long userId = (Long) r[0];
-            out.put(userId, new UserActivity(userId, conversationCounts.getOrDefault(userId, 0L), (Long) r[1],
-                    (Instant) r[2]));
-        }
-        // Conversations created but never messaged in.
-        conversationCounts.forEach((userId, count) ->
-                out.putIfAbsent(userId, new UserActivity(userId, count, 0, null)));
-        return List.copyOf(out.values());
     }
 
     private static Instant windowStart() {

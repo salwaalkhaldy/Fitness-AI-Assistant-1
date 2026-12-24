@@ -57,17 +57,4 @@ public final class AuthDtos {
                     u.getRole().name().toLowerCase(), u.getCreatedAt());
         }
     }
-
-    /** Admin sets a new password for a user (e.g. one who forgot theirs). */
-    public record AdminPasswordReset(@NotBlank @Size(min = 8, max = 128) String newPassword) {
-    }
-
-    public record RoleUpdateRequest(@NotNull Role role) {
-    }
-
-    public record UserStats(
-            long totalUsers,
-            Map<String, Long> byRole,
-            Map<String, Long> signupsByDay) {
-    }
 }

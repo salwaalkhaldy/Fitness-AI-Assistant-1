@@ -47,7 +47,7 @@ class AuthFlowIntegrationTest {
     @MockitoBean UserEventPublisher events;
 
     @Test
-    void fullAuthAndAdminFlow() throws Exception {
+    void fullAuthFlow() throws Exception {
         // register + duplicate rejection
         String aliceToken = token(register("alice", "alice@example.com"));
         mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
@@ -87,33 +87,6 @@ class AuthFlowIntegrationTest {
         users.save(alice);
         String adminToken = token(mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"alice\",\"password\":\"password123\"}")).andReturn());
-
-        long bobId = Long.parseLong(JsonPath.read(
-                register("bob", "bob@example.com").getResponse().getContentAsString(), "$.data.user_id").toString());
-
-        mvc.perform(get("/api/v1/users").header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.users.length()").value(2));
-        mvc.perform(get("/api/v1/users/admin/stats").header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.totalUsers").value(2))
-                .andExpect(jsonPath("$.data.byRole.admin").value(1));
-        mvc.perform(patch("/api/v1/users/" + bobId + "/role").header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"role\":\"ADMIN\"}"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.role").value("admin"));
-
-        // self-protection rules
-        mvc.perform(delete("/api/v1/users/" + alice.getId()).header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isBadRequest());
-        mvc.perform(patch("/api/v1/users/" + alice.getId() + "/role").header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"role\":\"USER\"}"))
-                .andExpect(status().isBadRequest());
-
-        // delete publishes the cross-service event
-        mvc.perform(delete("/api/v1/users/" + bobId).header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk());
-        verify(events).userDeleted(bobId);
 
         // logout revokes the token; a revoked token is then rejected
         String jti = jwtDecoder.decode(adminToken).getId();

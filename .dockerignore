@@ -1,0 +1,7 @@
+# Used by builds whose context is the repo root (chat-service).
+**/node_modules
+**/target
+**/dist
+.git
+study-guide
+infra/.env
